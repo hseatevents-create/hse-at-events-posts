@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 """Publish the next approved, due post from queue.json to Instagram as a carousel.
 
-Uses only the official Instagram API (Instagram Login, graph.instagram.com). Standard library only.
+Uses only the official Instagram API with Unified Login (graph.facebook.com); new Meta apps
+can no longer use Instagram Login. Standard library only.
 
 Env vars:
-  IG_ACCESS_TOKEN  long-lived Instagram user token (60 days, refresh monthly)
-  IG_USER_ID       your Instagram professional account id
+  IG_ACCESS_TOKEN  Business Integration System User token from "API setup with Unified login"
+  IG_USER_ID       optional; if empty, the first account from me/assigned_instagram_accounts
   BASE_URL         public URL of this folder, e.g. https://raw.githubusercontent.com/<you>/<repo>/main
 
 Usage:
   python3 publish.py --dry-run   # show what would be posted, check images exist; no API calls
   python3 publish.py             # publish one post (if one is due) and update queue.json
-  python3 publish.py --refresh   # print a refreshed long-lived token (put it back in your secret)
 """
 import datetime, json, os, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = Path(__file__).parent / "queue.json"
-API = "https://graph.instagram.com/v27.0"  # version from Meta's content publishing docs (Oct 2026)
+API = "https://graph.facebook.com/v27.0"  # Unified Login host and version, Meta docs (Nov 2026)
 
 
 def call(method, path, **params):
@@ -40,12 +40,6 @@ def next_due(queue, today):
 
 
 def main():
-    if "--refresh" in sys.argv:
-        r = call("GET", "refresh_access_token", grant_type="ig_refresh_token",
-                 access_token=os.environ["IG_ACCESS_TOKEN"])
-        print(r["access_token"])  # expires_in ≈ 60 days
-        return
-
     dry = "--dry-run" in sys.argv
     queue = json.loads(QUEUE.read_text())
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
@@ -68,7 +62,10 @@ def main():
         print(f"caption: {len(caption)} chars")
         return
 
-    token, uid = os.environ["IG_ACCESS_TOKEN"], os.environ["IG_USER_ID"]
+    token = os.environ["IG_ACCESS_TOKEN"]
+    # with this token /me is a system user, not the Instagram account
+    uid = os.environ.get("IG_USER_ID") or call(
+        "GET", "me/assigned_instagram_accounts", fields="id,username", access_token=token)["data"][0]["id"]
     children = [call("POST", f"{uid}/media", image_url=u, is_carousel_item="true", access_token=token)["id"]
                 for u in urls]
     carousel = call("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(children),
