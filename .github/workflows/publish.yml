@@ -1,10 +1,10 @@
 # Posts the next approved post from _tools/queue.json to Instagram.
-# Free: GitHub Actions on a public repo. Runs Mon/Wed/Fri at 07:00 UTC, or on demand.
+# Free: GitHub Actions on a public repo. Checks daily at 12:00 UTC, or on demand.
 name: Publish to Instagram
 
 on:
   schedule:
-    - cron: "0 7 * * 1,3,5"
+    - cron: "0 12 * * *"  # 12:00 UTC daily = 12:00 UK in winter; only posts whose queue date has come are published
   workflow_dispatch:
 
 permissions:
