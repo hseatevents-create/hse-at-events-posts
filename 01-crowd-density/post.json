@@ -1,0 +1,17 @@
+{
+  "title": "How many people can safely stand in 1 m²?",
+  "pillar": "Crowd maths",
+  "slides": [
+    {"type": "cover", "kicker": "Crowd density", "title": "How many people can safely stand in 1 m²?", "sub": "The density numbers every event planner should know."},
+    {"type": "stat", "kicker": "Planning figure", "big": "2", "unit": "people per m² (0.5 m² each)", "body": "UK event guidance commonly uses **2 people per m²** when setting the capacity of a standing event area. It leaves room to move, queue and reach exits.", "source": "Prof. G. Keith Still (gkstill.com); InCrowd Safety, citing the Purple Guide"},
+    {"type": "stat", "kicker": "Getting close", "big": "4", "unit": "people per m²", "body": "You start to bump into the people around you without meaning to. Not an immediate danger, but this is the time to move away from the densest spot.", "source": "The Conversation, 'Ten tips for surviving a crowd crush'; CNN interview with Prof. Keith Still (2021)"},
+    {"type": "stat", "kicker": "Upper limit", "big": "5", "unit": "people per m²", "body": "Prof. Keith Still describes 5 per m² as the **upper limit** for standing and viewing areas. It can stay safe in a calm crowd, but pushing or a surge turns it into a problem fast.", "source": "gkstill.com 'Standing crowd density'; CNN (2021)"},
+    {"type": "stat", "kicker": "Danger zone", "big": "6–7+", "unit": "people per m²", "body": "People are pressed together and can no longer move by choice. Forces pass through the crowd like a fluid. This is where crowd turbulence and crushes happen.", "source": "Helbing et al., Physical Review E (2007); 'Crowd collapses and crushes' (Fruin, Haghani & Lovreglio)"},
+    {"type": "point", "title": "What the UK Green Guide allows", "body": "For standing areas at sports grounds the maximum figure used in a capacity calculation is **47 people per 10 m²** (4.7 per m²). That is the ceiling for ideal conditions, not a target. It is reduced for poor condition or poor management.", "source": "Guide to Safety at Sports Grounds (Green Guide), section 2.9"},
+    {"type": "point", "title": "How to use these numbers", "body": "1. Measure the usable area (remove stages, bars, structures).\n2. Plan at around 2 per m².\n3. Watch live density on the day.\n4. Slow or stop entry **before** any area passes 4–5 per m².", "source": "Keith Still via CNN (2021); Green Guide ch. 2"},
+    {"type": "cta", "title": "Save this for your next site plan.", "body": "Follow for weekly crowd safety maths, explained simply."}
+  ],
+  "caption": "How crowded is too crowded? Density is measured in people per square metre, and a few numbers matter a lot.\n\n2 per m² is a common planning figure for standing event areas.\n4 per m² and you start touching the people next to you.\n5 per m² is the upper limit for standing and viewing, according to crowd scientist Prof. Keith Still.\n6 to 7 per m² and people can no longer move by choice. That is where crushes happen.\n\nThe UK Green Guide caps the standing calculation for sports grounds at 4.7 per m², and only for ideal conditions.\n\nThe key on the day: watch density and slow or stop people entering an area before it gets high. Sources are on every slide.",
+  "hashtags": ["#crowdsafety", "#crowdmanagement", "#eventsafety", "#eventplanning", "#hse"],
+  "alt_text": "Carousel explaining crowd density: 2 people per square metre for planning, 4 when people start touching, 5 as the upper limit for standing areas, and 6 to 7 where crowd crushes happen. Includes the Green Guide maximum of 4.7 per square metre."
+}

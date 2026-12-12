@@ -1,0 +1,17 @@
+{
+  "title": "Work at height during build and de-rig",
+  "pillar": "Event health & safety",
+  "slides": [
+    {"type": "cover", "kicker": "Build & de-rig", "title": "The most dangerous part of a show can happen before the doors open", "sub": "Work at height: the numbers and the order of controls."},
+    {"type": "stat", "kicker": "Great Britain, 2025/26", "big": "31", "unit": "workers killed by falls from height", "body": "The **most common** kind of fatal accident at work, about a quarter of all worker deaths that year.", "source": "HSE (UK), 'Work-related fatal injuries in Great Britain'; robok.ai summary of HSE data"},
+    {"type": "stat", "kicker": "USA, construction", "big": "1 in 3", "unit": "construction deaths are falls", "body": "Falls are the **leading cause of death** in US construction, about one-third of fatalities in the industry.", "source": "OSHA 'Construction Industry Employment' (OSHA 4482); OSHA Fall Prevention Campaign; OSHA construction eTool"},
+    {"type": "point", "num": "1", "title": "Avoid", "body": "Do as much as you can from the ground. HSE examples: **lower a lighting mast** to ground level, assemble edge protection on the ground, use extendable tools instead of a ladder.", "source": "HSE 'Work at height: step-by-step guide'; ILO 'Working at height'"},
+    {"type": "point", "num": "2", "title": "Prevent", "body": "If you cannot avoid it, **prevent the fall**: work from a place that is already safe, or use the right equipment, such as guardrails or a work platform.", "source": "HSE step-by-step guide; ILO 'Working at height'; Praxis42"},
+    {"type": "point", "num": "3", "title": "Minimise", "body": "If a fall is still possible, **reduce the distance and consequences**. Collective protection first, such as safety nets or airbags close to the work. Then personal protection, such as fall arrest with a high anchor point.", "source": "HSE step-by-step guide; ILO 'Working at height'"},
+    {"type": "point", "title": "Do not forget the people below", "body": "Protect against **falling objects** too, and make sure workers can get safely to and from where they work at height.", "source": "ILO 'Working at height' (dos and don'ts); HSE work at height guidance"},
+    {"type": "cta", "title": "Avoid. Prevent. Minimise. In that order.", "body": "Follow for practical event health & safety."}
+  ],
+  "caption": "Many event injuries happen before the audience arrives, during build and de-rig, when crews rig truss, lights, banners and stages.\n\nFalls from height killed 31 workers in Great Britain in 2025/26, the most common kind of fatal accident at work. In US construction, falls cause about one-third of deaths.\n\nThe work at height hierarchy, in order:\nAvoid: do the work from the ground where you can.\nPrevent: use a safe place of work or the right equipment, like guardrails or platforms.\nMinimise: if a fall is still possible, reduce the distance and consequences with nets, airbags or fall arrest.\n\nAnd protect the people below from falling objects.",
+  "hashtags": ["#workingatheight", "#eventsafety", "#hse", "#healthandsafety", "#eventproduction"],
+  "alt_text": "Carousel on work at height during event build and de-rig: fall fatality figures from UK HSE and OSHA, and the avoid, prevent, minimise hierarchy with examples."
+}

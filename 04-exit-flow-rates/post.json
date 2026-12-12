@@ -1,0 +1,17 @@
+{
+  "title": "How fast can people leave through a 1 metre exit?",
+  "pillar": "Crowd maths",
+  "slides": [
+    {"type": "cover", "kicker": "Exit maths", "title": "How fast can people leave through a 1 metre exit?", "sub": "The flow rates used to size exits at sports grounds."},
+    {"type": "stat", "kicker": "Level surface", "big": "82", "unit": "people per metre width per minute", "body": "The maximum flow rate the UK Green Guide uses for a **level** exit route.", "source": "SGSA, Egress guidance; Guide to Safety at Sports Grounds (Green Guide) ch. 10"},
+    {"type": "stat", "kicker": "Stairs or steps", "big": "66", "unit": "people per metre width per minute", "body": "The maximum for a **stepped** surface. Stairs are slower, so they need more width for the same crowd.", "source": "SGSA, Egress guidance; Green Guide section 10.6"},
+    {"type": "point", "title": "Worked example", "body": "A **3 m** wide gate on a level route:\n3 × 82 = **246 people per minute**.\n\nThe same width down a stairway:\n3 × 66 = **198 people per minute**.", "source": "Calculation using SGSA / Green Guide flow rates; same method in OnePlan capacity guide"},
+    {"type": "point", "title": "These are maximums", "body": "SGSA notes that designing a level route for fewer than 82 per metre per minute gives more comfortable movement. Real flow drops with:\n• children, elderly or disabled spectators\n• bars, toilets or screens along the route\n• poor stairs, signs, lighting or underfoot conditions\n• weather, alcohol and the result of the event", "source": "SGSA, Egress guidance"},
+    {"type": "point", "title": "Never let a route narrow", "body": "Exit routes should not narrow at any point unless there are measures to manage it. The narrowest point sets the flow for the whole route.", "source": "SGSA, Egress guidance; Green Guide ch. 10"},
+    {"type": "point", "title": "Check your local rules", "body": "These figures come from UK sports ground guidance. Building codes and event rules in your country may use other numbers. Use the figure your authority accepts.", "source": "SGSA Green Guide scope (UK sports grounds); US NFPA guidance uses different units (Kendik, Fire Safety Science)"},
+    {"type": "cta", "title": "Next post: how long your exits need to clear the crowd.", "body": "Follow so you don't miss it."}
+  ],
+  "caption": "How many people can walk out through a 1 metre wide exit in one minute?\n\nThe UK Green Guide, used to set capacities at sports grounds, uses a maximum of 82 people per metre width per minute on a level route and 66 on stairs or steps.\n\nSo a 3 metre gate on a flat route can pass about 246 people a minute. Down a stairway, about 198.\n\nThese are maximums. Children, elderly spectators, bars along the route, poor lighting, bad weather and alcohol all slow people down. And the narrowest point of a route sets the speed for the whole route.\n\nRules differ by country, so always use the figure your local authority accepts.",
+  "hashtags": ["#crowdsafety", "#crowdmanagement", "#eventsafety", "#firesafety", "#hse"],
+  "alt_text": "Carousel explaining Green Guide exit flow rates: 82 people per metre width per minute on level routes and 66 on stairs, with a worked example for a 3 metre gate and factors that reduce flow."
+}

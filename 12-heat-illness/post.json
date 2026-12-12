@@ -1,0 +1,16 @@
+{
+  "title": "Heat exhaustion or heatstroke? Know the difference",
+  "pillar": "Event health & safety",
+  "slides": [
+    {"type": "cover", "kicker": "Heat safety", "title": "Heat exhaustion or heatstroke? Know the difference.", "sub": "One needs shade and water. The other is a medical emergency."},
+    {"type": "point", "title": "Signs of heat exhaustion", "body": "• Heavy sweating\n• Cool, pale, clammy skin\n• Headache, dizziness, nausea\n• Weakness, thirst\n• Fast heartbeat", "source": "CDC, 'Heat Related Illnesses'; OSHA, 'Heat-related Illnesses and First Aid'"},
+    {"type": "point", "title": "What to do", "body": "Move the person to a cool, shaded place. Let them lie down. Give water. Cool their skin with cold compresses or water.\n\nThey should improve within about **30 minutes**. If not, treat it as heatstroke.", "source": "NHS 'Heat exhaustion and heatstroke'; NI Direct; OSHA"},
+    {"type": "point", "title": "Signs of heatstroke", "body": "• Confusion, slurred speech, poor coordination\n• Loss of consciousness or seizures\n• Hot skin that may be dry\n• Very high body temperature (CDC: **39.4°C / 103°F** or higher)", "source": "CDC; OSHA; NHS"},
+    {"type": "point", "title": "Heatstroke: call for help now", "body": "Call emergency services. While you wait:\n• move them to shade\n• remove outer clothing\n• wet them with cool water and fan them\n• put ice or cold packs in the armpits\n• stay with them", "source": "OSHA first aid table; NHS"},
+    {"type": "point", "title": "For crews: Water. Rest. Shade.", "body": "OSHA's heat campaign in three words. Give water before people are thirsty, rest breaks somewhere cooler, and shade.\n\nNew or returning crew are at highest risk in their **first days** in the heat, before their bodies adapt.", "source": "OSHA 'Water. Rest. Shade.'; OSHA 'Protecting New Workers'"},
+    {"type": "cta", "title": "Save this before your next summer event.", "body": "Follow for practical event health & safety."}
+  ],
+  "caption": "Heat exhaustion and heatstroke can look alike at first, but they need very different responses.\n\nHeat exhaustion: heavy sweating, cool clammy skin, headache, dizziness, nausea. Move the person somewhere cool, let them lie down, give water and cool their skin. They should improve within about 30 minutes.\n\nHeatstroke: confusion, slurred speech, collapse or seizures, hot skin, very high body temperature. This is an emergency. Call for help, then cool them down while you wait.\n\nFor event crews, OSHA sums up prevention in three words: Water. Rest. Shade. And watch new crew closely in their first days in the heat.\n\nThis is general information, not medical advice. Follow your local emergency guidance.",
+  "hashtags": ["#heatstress", "#eventsafety", "#healthandsafety", "#firstaid", "#hse"],
+  "alt_text": "Carousel comparing heat exhaustion and heatstroke: signs of each, first aid, when to call emergency services, and OSHA's Water, Rest, Shade advice for event crews."
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Love Parade 2010: one ramp for everyone",
+  "pillar": "Case study",
+  "slides": [
+    {"type": "cover", "kicker": "Case study · 2010", "title": "Love Parade, Duisburg: one ramp for everyone, in and out", "sub": "21 people died. The site layout is the lesson."},
+    {"type": "point", "title": "What happened", "body": "24 July 2010, Love Parade electronic music festival, Duisburg, Germany. People reached the festival area through tunnels that led to a **ramp**.", "source": "Wikipedia 'Love Parade disaster'; Deutsche Welle (DW)"},
+    {"type": "point", "title": "A single bottleneck", "body": "That ramp was the **only entrance and exit** to the festival area. People arriving and people leaving had to use the same narrow route.", "source": "Wikipedia 'Love Parade disaster'; DW, 'Loveparade stampede: Who was responsible?'"},
+    {"type": "point", "title": "The result", "body": "The ramp became overcrowded until a crush developed. **21 people** died from suffocation and more than **500** were injured.", "source": "Wikipedia; DW; Sieben et al., Safety Science (2023)"},
+    {"type": "point", "title": "Lesson 1: separate the flows", "body": "Arrivals and departures need their own routes. When two crowds meet head-on in a narrow space, neither can move and density builds fast.", "source": "Wikipedia; DW (single entry/exit ramp described as the lethal bottleneck)"},
+    {"type": "point", "title": "Lesson 2: check the route, not just the site", "body": "A big site is not enough. Every person must pass through the routes to reach it. Capacity is set by the **narrowest point** people must use.", "source": "SGSA Egress guidance: exit routes should not narrow; flow set by width"},
+    {"type": "point", "title": "Lesson 3: plan for both directions", "body": "Use the DIM-ICE grid. Ingress and egress happen **at the same time** at all-day events. Your routes must handle both at once.", "source": "Prof. G. Keith Still, DIM-ICE model (gkstill.com)"},
+    {"type": "cta", "title": "A single route for everyone is never enough.", "body": "Follow for more case studies and crowd safety lessons."}
+  ],
+  "caption": "On 24 July 2010, 21 people died at the Love Parade festival in Duisburg, Germany, and more than 500 were injured.\n\nVisitors reached the festival area through tunnels that led to a single ramp. That ramp was the only entrance and exit. People arriving and leaving were pushed into the same narrow space until a crush developed.\n\nThe lessons for any event:\nKeep arrivals and departures on separate routes.\nCheck the capacity of every route people must use, not just the size of the site.\nAt all-day events, plan for people arriving and leaving at the same time.\n\nSources are on every slide.",
+  "hashtags": ["#crowdsafety", "#festivalsafety", "#crowdmanagement", "#eventsafety", "#lessonslearned"],
+  "alt_text": "Carousel on the 2010 Love Parade disaster in Duisburg, where a single ramp served as the only entrance and exit, and the lessons: separate arrival and departure routes and size routes, not just the site."
+}

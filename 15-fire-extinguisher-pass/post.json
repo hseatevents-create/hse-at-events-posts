@@ -1,0 +1,17 @@
+{
+  "title": "Fire extinguishers: PASS and when not to fight",
+  "pillar": "Event health & safety",
+  "slides": [
+    {"type": "cover", "kicker": "Fire safety", "title": "Before you grab the extinguisher, check your way out", "sub": "PASS, and the times you should not use it at all."},
+    {"type": "point", "title": "Fight only a small fire", "body": "Use an extinguisher only if the fire is **small, contained and not growing**, the fire service has been called, and the area is **not filling with smoke**. If in doubt, get out.", "source": "NFPA 'Home fire extinguishers'; USFA; OSHA eTool 'Fire Extinguisher Use'"},
+    {"type": "point", "title": "Keep your exit behind you", "body": "Pick your escape route **before** you approach. Never let fire, heat or smoke get between you and the way out.", "source": "OSHA eTool; City of Norman (OK) Fire Dept; City of Escondido (CA)"},
+    {"type": "point", "num": "P", "title": "Pull the pin", "body": "Hold the extinguisher with the nozzle pointing away from you and pull the pin. This breaks the tamper seal.", "source": "OSHA eTool; USFA 'Choosing and Using Fire Extinguishers'"},
+    {"type": "point", "num": "A", "title": "Aim low", "body": "Point the nozzle or hose at the **base of the fire**, not the flames.", "source": "OSHA eTool; USFA; Portland Fire & Rescue"},
+    {"type": "point", "num": "S", "title": "Squeeze the handle", "body": "Squeeze slowly and evenly to release the agent. Many extinguishers empty in **8 to 30 seconds**, so you do not get long.", "source": "OSHA eTool; USFA; Portland Fire & Rescue (8-30 seconds)"},
+    {"type": "point", "num": "S", "title": "Sweep side to side", "body": "Sweep across the base until it looks out. Back away and watch it, in case it flares up again. If the extinguisher is empty and the fire is not out, **leave now**.", "source": "OSHA eTool; USFA"},
+    {"type": "cta", "title": "Exit first. Then PASS.", "body": "Follow for practical event health & safety."}
+  ],
+  "caption": "Fire extinguishers are on every event site, but most people have never used one. The first decision is whether to use it at all.\n\nOnly fight a fire if it is small and not growing, the fire service has been called, the area is not filling with smoke, and you have a clear way out behind you.\n\nThen remember PASS:\nPull the pin.\nAim low, at the base of the fire.\nSqueeze the handle slowly and evenly.\nSweep side to side.\n\nMany extinguishers empty in under 30 seconds. If it is empty and the fire is still burning, leave.\n\nIf you have any doubt, evacuate.",
+  "hashtags": ["#firesafety", "#eventsafety", "#hse", "#healthandsafety", "#fireextinguisher"],
+  "alt_text": "Carousel on using a fire extinguisher at events: when to fight a fire and when to leave, keeping the exit behind you, and the PASS technique of pull, aim, squeeze and sweep."
+}

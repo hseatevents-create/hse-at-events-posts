@@ -1,0 +1,17 @@
+{
+  "title": "4 warning signs a crowd is becoming dangerous",
+  "pillar": "Crowd science",
+  "slides": [
+    {"type": "cover", "kicker": "Spot it early", "title": "4 warning signs a crowd is becoming dangerous", "sub": "Crowd disasters rarely come from nowhere. The signs show up first."},
+    {"type": "point", "num": "1", "title": "Density keeps climbing", "body": "When people start bumping into each other without meaning to, density is around 4 to 5 per m². At 5 per m² you are at the upper limit for a standing crowd.", "source": "The Conversation; Prof. G. Keith Still, gkstill.com and CNN (2021)"},
+    {"type": "point", "num": "2", "title": "Stop-and-go waves", "body": "The crowd stops moving smoothly and starts moving in pulses. Researchers filming the 2006 Hajj found this shift came **before** the disaster.", "source": "Helbing, Johansson & Al-Abideen, Physical Review E 75 (2007); ScienceDirect (2026) study citing it"},
+    {"type": "point", "num": "3", "title": "Crowd turbulence", "body": "People are pushed in random directions and cannot hold their position. Forces travel through the crowd. In the 2006 Jamarat Bridge data, the deadly crush started after turbulent motion had appeared.", "source": "Helbing et al., Physical Review E (2007); ScienceDirect (2026)"},
+    {"type": "point", "num": "4", "title": "People are calling for help", "body": "In Itaewon, Seoul, **11 emergency calls** warned of a crush in the hours before 159 people died. Treat calls, shouting and people climbing out as alarms.", "source": "National Commission for the Investigation of the October 29 Itaewon Disaster; BBC News (2022)"},
+    {"type": "point", "title": "If you run the event", "body": "Slow or stop people entering the area. Open relief routes. Use the PA. If needed, ask the performer to stop the show and tell everyone to take a step back.", "source": "Prof. Keith Still via CNN (2021); SGSA egress guidance"},
+    {"type": "point", "title": "If you are in the crowd", "body": "Leave early while you still have room. Keep your arms up at chest level, like a boxer, to protect your breathing space. Go with the flow and edge toward thinner areas. Stay on your feet.", "source": "The Conversation, 'Ten tips for surviving a crowd crush'; WebMD"},
+    {"type": "cta", "title": "Save this. Share it before festival season.", "body": "Follow for practical crowd safety, every week."}
+  ],
+  "caption": "Crowd disasters give warnings. Here are four to watch for.\n\n1. Density keeps climbing. At 4 to 5 people per square metre you start bumping into people without meaning to.\n2. Stop-and-go waves. The crowd moves in pulses instead of flowing.\n3. Crowd turbulence. People get pushed in random directions and cannot hold their position.\n4. Calls for help. Before the Itaewon crush in 2022, 11 emergency calls warned of danger.\n\nOrganisers should slow or stop entry, open relief routes and stop the show if needed. If you are in the crowd, leave early, protect your chest with your arms and edge toward thinner areas.\n\nSources are on every slide.",
+  "hashtags": ["#crowdsafety", "#crowdmanagement", "#eventsafety", "#festivalsafety", "#hse"],
+  "alt_text": "Carousel listing four warning signs of a dangerous crowd: rising density, stop-and-go waves, crowd turbulence and calls for help, plus what organisers and attendees should do."
+}

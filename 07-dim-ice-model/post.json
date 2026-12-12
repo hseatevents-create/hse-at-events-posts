@@ -1,0 +1,17 @@
+{
+  "title": "DIM-ICE: a simple framework for crowd risk",
+  "pillar": "Frameworks",
+  "slides": [
+    {"type": "cover", "kicker": "Framework", "title": "DIM-ICE: plan crowd safety in a 3 × 3 grid", "sub": "A crowd risk model developed by crowd scientist Prof. G. Keith Still."},
+    {"type": "point", "title": "What it stands for", "body": "Three **influences** on crowd behaviour:\n**D**esign · **I**nformation · **M**anagement\n\nThree **phases** of an event:\n**I**ngress · **C**irculation · **E**gress", "source": "gkstill.com, DIM-ICE risk analysis; Still (2020), Journal of Place Management and Development"},
+    {"type": "point", "title": "Design", "body": "The physical space: capacity, widths, gates, routes, barriers.\n\nAsk: can the space physically handle the numbers in each phase?", "source": "gkstill.com DIM-ICE: 'design limitations (capacity, throughput)'"},
+    {"type": "point", "title": "Information", "body": "What people know: signage, PA announcements, tickets, social media, news.\n\nAsk: does the crowd know where to go, and when?", "source": "gkstill.com DIM-ICE: 'social media, signage, PA announcements, news'"},
+    {"type": "point", "title": "Management", "body": "Your systems: processes, procedures, staffing, stewarding, control room.\n\nAsk: who decides, and how fast, when something changes?", "source": "gkstill.com DIM-ICE: 'management systems (processes and procedures)'"},
+    {"type": "point", "title": "Each phase is different", "body": "**Ingress**: queues, entry gates, people arriving.\n**Circulation**: moving around the site, bars, toilets, stages.\n**Egress**: leaving. People are tired and the site looks different in the dark, so they need **more** guidance than on arrival.", "source": "YOUROPE, 'Crowd Management 2: the need of a systematic approach'; gkstill.com"},
+    {"type": "point", "title": "Do it twice", "body": "Fill in the grid for **normal** conditions, then again for an **emergency**. Every empty box is a question your plan has not answered yet.", "source": "YOUROPE DIM-ICE matrix (normal and incident versions); Still (2020)"},
+    {"type": "cta", "title": "Save the grid for your next event plan.", "body": "Follow for more crowd safety tools."}
+  ],
+  "caption": "DIM-ICE is a crowd risk model developed by crowd scientist Prof. G. Keith Still. It turns a crowd management plan into a simple grid.\n\nThe rows are the three influences on a crowd: Design (the physical space), Information (what people know) and Management (your systems and staff).\n\nThe columns are the three phases of an event: Ingress (arrival), Circulation (on site) and Egress (leaving).\n\nWork through each box for normal conditions, then do it again for an emergency. Every empty box is a gap in your plan.\n\nEgress deserves extra attention. People are tired, it is often dark and the site looks different from when they arrived.",
+  "hashtags": ["#crowdsafety", "#crowdmanagement", "#eventsafety", "#riskassessment", "#eventplanning"],
+  "alt_text": "Carousel explaining the DIM-ICE crowd risk model: Design, Information and Management checked across the Ingress, Circulation and Egress phases, in normal and emergency conditions."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "How to calculate the capacity of a standing area",
+  "pillar": "Crowd maths",
+  "slides": [
+    {"type": "cover", "kicker": "Step by step", "title": "How to calculate the capacity of a standing area", "sub": "3 steps, one formula, and the mistake most people make."},
+    {"type": "point", "num": "1", "title": "Measure the usable area", "body": "Measure the whole space (a site plan or satellite map works). Then **remove** everything people cannot stand on: stage, bars, toilets, structures, barriers, emergency routes.", "source": "InCrowd Safety (area measured with Google Earth); Green Guide section 2.8 'available viewing area'"},
+    {"type": "point", "num": "2", "title": "Choose a density", "body": "A common planning figure for event standing areas is **2 people per m²** (0.5 m² each).\n\nThe Green Guide maximum for sports ground standing areas is **4.7 per m²**, for ideal conditions only.", "source": "Prof. G. Keith Still (gkstill.com); InCrowd Safety citing the Purple Guide; Green Guide section 2.9"},
+    {"type": "point", "num": "3", "title": "Multiply", "body": "**Capacity = usable area × density**\n\nExample: 3,000 m² usable × 2 per m² = **6,000 people**\n\nSame thing in space per person: 3,000 ÷ 0.5 m² = 6,000", "source": "InCrowd Safety worked example; Event Spark capacity guide"},
+    {"type": "point", "title": "The common mistake", "body": "Using the **gross** area. Front-of-stage zones fill to much higher densities than the back, so one average figure can hide a dangerous spot. Plan the busiest zones separately.", "source": "Prof. Keith Still via CNN (2021); Green Guide ch. 2 (capacity per area, not just the whole ground)"},
+    {"type": "point", "title": "Then check the exits", "body": "Your area capacity is only safe if the exits can clear it in time. 6,000 people on level routes at 82 per metre per minute in 8 minutes needs at least **9.2 m** of exit width.", "source": "SGSA Egress guidance and Worked Example B (6,000 ÷ 82 ÷ 8 = 9.15 m)"},
+    {"type": "cta", "title": "Want this done in seconds?", "body": "Our crowd calculator is coming soon. Follow to get it first."}
+  ],
+  "caption": "Standing capacity in three steps.\n\n1. Measure the usable area. Take out the stage, bars, toilets, structures and emergency routes.\n2. Choose a density. 2 people per square metre is a common planning figure for events. The UK Green Guide caps sports ground standing areas at 4.7 per square metre, and only for ideal conditions.\n3. Multiply. 3,000 m² × 2 = 6,000 people.\n\nThen check your exits can clear that many in time. At 82 people per metre per minute over 8 minutes, 6,000 people need at least 9.2 m of level exit width.\n\nThe usual mistake is using the gross area and one average density. The front of stage always fills first.",
+  "hashtags": ["#crowdsafety", "#crowdmanagement", "#eventplanning", "#eventsafety", "#hse"],
+  "alt_text": "Carousel showing how to calculate standing capacity: measure usable area, choose a density such as 2 people per square metre, multiply, then check exit width. Example: 3,000 square metres gives 6,000 people and needs 9.2 metres of exits."
+}

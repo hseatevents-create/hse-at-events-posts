@@ -1,0 +1,17 @@
+{
+  "title": "Your venue's safe capacity is the lowest of 4 numbers",
+  "pillar": "Crowd maths",
+  "slides": [
+    {"type": "cover", "kicker": "Capacity maths", "title": "Your venue's safe capacity is the lowest of 4 numbers.", "sub": "How UK sports grounds set capacity, with a real worked example."},
+    {"type": "point", "title": "The 4 numbers", "body": "1. **Holding capacity**: how many fit in the viewing areas\n2. **Entry capacity**: how many the entrances can admit\n3. **Exit capacity**: how many can leave in normal conditions\n4. **Emergency exit capacity**: how many can get out in an emergency\n\nThe final capacity is the **lowest** of these.", "source": "SGSA Green Guide, ch. 2; SGSA Worked Example B (Cricket)"},
+    {"type": "point", "title": "Exit capacity formula", "body": "**Total exit width × flow rate × exit time**\n\nFlow rate: 82 people per metre per minute on level routes, 66 on steps.\nNormal exit time used in the Green Guide: **8 minutes** to reach a free-flowing exit route.", "source": "SGSA Worked Example B; SGSA Egress guidance; Council of Europe Rec(2015)1"},
+    {"type": "point", "title": "Emergency time depends on fire risk", "body": "Emergency evacuation time ranges from **2.5 minutes** for a high fire risk structure up to **8 minutes** for low risk. The fire risk assessment decides which applies.", "source": "Council of Europe Standing Committee Rec(2015)1; Fire Protection Association, 'All out'"},
+    {"type": "point", "title": "Worked example: cricket ground", "body": "Five exits, total width **12.9 m**, all level:\n12.9 × 82 × 8 = **8,462** exit capacity\n\nEmergency: subtract the **72** staff, players and officials who must also get out = **8,390**", "source": "SGSA Worked Example B (Cricket)"},
+    {"type": "point", "title": "So what's the capacity?", "body": "Holding: **5,759**\nEntry: 6,600\nExit: 8,462\nEmergency exit: 8,390\n\nFinal safe capacity = **5,759**, the lowest number.", "source": "SGSA Worked Example B (Cricket)"},
+    {"type": "point", "title": "The lesson", "body": "Big exits do not raise capacity if the seats or standing areas are the limit. And a small entry system can cap a big venue. Check all four, every time the layout changes.", "source": "SGSA Green Guide, ch. 2"},
+    {"type": "cta", "title": "Save this for your next capacity calculation.", "body": "Follow for weekly crowd safety maths."}
+  ],
+  "caption": "How many people can a venue safely hold? In UK sports ground guidance the answer is the lowest of four numbers: holding capacity, entry capacity, exit capacity and emergency exit capacity.\n\nExit capacity = total exit width × flow rate × exit time. The Green Guide uses 82 people per metre per minute on level routes and 8 minutes for normal exit. Emergency evacuation time ranges from 2.5 minutes for high fire risk to 8 minutes for low risk.\n\nIn the SGSA's own cricket ground example, 12.9 m of exits gives an exit capacity of 8,462. But the seats and standing areas only hold 5,759, so 5,759 is the safe capacity.\n\nCheck all four numbers whenever the layout changes.",
+  "hashtags": ["#crowdsafety", "#crowdmanagement", "#eventsafety", "#venuesafety", "#hse"],
+  "alt_text": "Carousel explaining that safe capacity is the lowest of holding, entry, exit and emergency exit capacity, with the exit formula and the SGSA cricket ground worked example giving a final capacity of 5,759."
+}

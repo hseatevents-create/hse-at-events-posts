@@ -1,0 +1,17 @@
+{
+  "title": "Hillsborough 1989: what crowd safety learned",
+  "pillar": "Case study",
+  "slides": [
+    {"type": "cover", "kicker": "Case study · 1989", "title": "Hillsborough: the disaster that rewrote stadium safety", "sub": "97 people died. These are the lessons that changed how stadiums are run."},
+    {"type": "point", "title": "What happened", "body": "15 April 1989, FA Cup semi-final, Sheffield, UK. A large crowd built up outside the Leppings Lane turnstiles. To relieve the pressure, police ordered an **exit gate** opened.", "source": "BBC, Hillsborough timeline; IOPC Hillsborough report"},
+    {"type": "point", "title": "Into pens that were already full", "body": "About 2,000 fans went through a tunnel straight ahead, into the two **central pens** that were already packed. A severe crush developed. 97 people died and hundreds were injured.", "source": "BBC, Hillsborough timeline; IOPC; Wikipedia 'Hillsborough disaster'"},
+    {"type": "point", "title": "The critical failure", "body": "Lord Justice Taylor called the failure to close off the tunnel \"a blunder of the first magnitude\". The danger was in **one area**: the central pens were overfilled.", "source": "Taylor Report (1990), quoted by BBC; BBC timeline"},
+    {"type": "point", "title": "Who was to blame", "body": "In 2016, new inquests concluded the victims were unlawfully killed. The jury found **fans played no part**, and blamed police failures, stadium design faults and a delayed ambulance response.", "source": "BBC, Hillsborough timeline (2016 inquests); IOPC"},
+    {"type": "point", "title": "What changed", "body": "The Taylor Report recommended **all-seater stadiums** for top football grounds. Perimeter fences came down, and a national body was set up to oversee spectator safety, known today as the Sports Grounds Safety Authority (SGSA).", "source": "Taylor Report via Hansard (29 Jan 1990) and BBC; Wikipedia 'Hillsborough disaster'; Inquiry Tracker (Taylor Inquiry)"},
+    {"type": "point", "title": "Lessons for every event", "body": "1. Count and control **each area**, not just the total.\n2. When you open a route, know where it leads.\n3. Close routes into full areas.\n4. Never assume the crowd is the problem.", "source": "Lessons drawn from the Taylor Report and 2016 inquest findings (BBC; IOPC)"},
+    {"type": "cta", "title": "Remembering the 97.", "body": "Follow for lessons from past events that keep crowds safe today."}
+  ],
+  "caption": "On 15 April 1989, 97 Liverpool fans died in a crush at Hillsborough stadium in Sheffield.\n\nA crowd built up outside the turnstiles and an exit gate was opened to relieve the pressure. Around 2,000 fans walked through a tunnel into two central pens that were already full. The tunnel was not closed off. Lord Justice Taylor called that \"a blunder of the first magnitude\".\n\nIn 2016 the inquests found the fans played no part in the deaths. The causes were police failures, stadium design faults and a delayed ambulance response.\n\nThe disaster led to all-seater stadiums and a new approach to safety: control the density of every area, not just the total number in the ground.",
+  "hashtags": ["#crowdsafety", "#hillsborough", "#stadiumsafety", "#crowdmanagement", "#lessonslearned"],
+  "alt_text": "Carousel on the 1989 Hillsborough disaster: how an opened exit gate led fans into already full central pens, the 2016 inquest findings, the Taylor Report's all-seater recommendation and lessons for event planners."
+}
