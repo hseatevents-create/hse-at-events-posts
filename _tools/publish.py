@@ -72,9 +72,9 @@ def main():
     uid = os.environ.get("IG_USER_ID") or call(
         "GET", "me/assigned_instagram_accounts", fields="id,username", access_token=token)["data"][0]["id"]
     if reel:
-        # share_to_feed false keeps the grid free of duplicates (the carousel is already there); Meta: Reel appears in the Reels tab only
+        # share_to_feed false keeps the grid free of duplicates (the carousel is already there); thumbnail = frame at 2.5 s (cover fully in)
         container = call("POST", f"{uid}/media", media_type="REELS", video_url=urls[0], caption=caption,
-                        share_to_feed="false", access_token=token)["id"]
+                        share_to_feed="false", thumb_offset="2500", access_token=token)["id"]
     else:
         children = [call("POST", f"{uid}/media", image_url=u, is_carousel_item="true", access_token=token)["id"]
                     for u in urls]
