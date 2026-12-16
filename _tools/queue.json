@@ -20,8 +20,22 @@
     "published_id": null
   },
   {
+    "post": "01-crowd-density",
+    "type": "reel",
+    "date": "2026-12-17",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "08-case-hillsborough-1989",
     "date": "2026-12-18",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "02-crush-not-stampede",
+    "type": "reel",
+    "date": "2026-12-19",
     "approved": true,
     "published_id": null
   },
@@ -32,8 +46,22 @@
     "published_id": null
   },
   {
+    "post": "15-fire-extinguisher-pass",
+    "type": "reel",
+    "date": "2026-12-22",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "05-capacity-lowest-of-four",
     "date": "2026-12-23",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "08-case-hillsborough-1989",
+    "type": "reel",
+    "date": "2026-12-24",
     "approved": true,
     "published_id": null
   },
@@ -44,8 +72,22 @@
     "published_id": null
   },
   {
+    "post": "04-exit-flow-rates",
+    "type": "reel",
+    "date": "2026-12-26",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "03-warning-signs",
     "date": "2026-12-28",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "05-capacity-lowest-of-four",
+    "type": "reel",
+    "date": "2026-12-29",
     "approved": true,
     "published_id": null
   },
@@ -56,8 +98,22 @@
     "published_id": null
   },
   {
+    "post": "13-electrical-safety",
+    "type": "reel",
+    "date": "2026-12-31",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "14-work-at-height",
     "date": "2027-01-01",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "03-warning-signs",
+    "type": "reel",
+    "date": "2027-01-02",
     "approved": true,
     "published_id": null
   },
@@ -68,8 +124,22 @@
     "published_id": null
   },
   {
+    "post": "11-case-indiana-stage-2011",
+    "type": "reel",
+    "date": "2027-01-05",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "06-standing-capacity-calc",
     "date": "2027-01-06",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "14-work-at-height",
+    "type": "reel",
+    "date": "2027-01-07",
     "approved": true,
     "published_id": null
   },
@@ -80,14 +150,49 @@
     "published_id": null
   },
   {
+    "post": "09-case-love-parade-2010",
+    "type": "reel",
+    "date": "2027-01-09",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "07-dim-ice-model",
     "date": "2027-01-11",
     "approved": true,
     "published_id": null
   },
   {
+    "post": "06-standing-capacity-calc",
+    "type": "reel",
+    "date": "2027-01-12",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "10-case-itaewon-2022",
     "date": "2027-01-13",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "12-heat-illness",
+    "type": "reel",
+    "date": "2027-01-14",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "07-dim-ice-model",
+    "type": "reel",
+    "date": "2027-01-16",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "10-case-itaewon-2022",
+    "type": "reel",
+    "date": "2027-01-19",
     "approved": true,
     "published_id": null
   }

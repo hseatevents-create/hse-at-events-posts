@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Publish the next approved, due post from queue.json to Instagram as a carousel.
+"""Publish the next approved, due post from queue.json to Instagram: a carousel, or a Reel
+when the queue item has "type": "reel" (uses <post>/reel.mp4 made by reel.py).
 
 Uses only the official Instagram API with Unified Login (graph.facebook.com); new Meta apps
 can no longer use Instagram Login. Standard library only.
@@ -50,13 +51,17 @@ def main():
 
     folder = ROOT / item["post"]
     post = json.loads((folder / "post.json").read_text())
-    jpgs = sorted((folder / "slides").glob("*.jpg"))
-    assert 2 <= len(jpgs) <= 10, f"{item['post']}: need 2-10 JPEG slides, found {len(jpgs)} (run render.py)"
+    reel = item.get("type") == "reel"
+    files = [folder / "reel.mp4"] if reel else sorted((folder / "slides").glob("*.jpg"))
+    if reel:
+        assert files[0].exists(), f"{item['post']}: no reel.mp4 (run reel.py)"
+    else:
+        assert 2 <= len(files) <= 10, f"{item['post']}: need 2-10 JPEG slides, found {len(files)} (run render.py)"
     caption = post["caption"] + "\n\n" + " ".join(post["hashtags"])
     base = os.environ.get("BASE_URL", "https://example.invalid").rstrip("/")
-    urls = [f"{base}/{urllib.parse.quote(item['post'])}/slides/{j.name}" for j in jpgs]
+    urls = [f"{base}/{urllib.parse.quote(item['post'])}/{f.relative_to(folder).as_posix()}" for f in files]
 
-    print(f"posting {item['post']} ({len(urls)} slides)")
+    print(f"posting {item['post']} " + ("(reel)" if reel else f"({len(urls)} slides)"))
     if dry:
         print("\n".join(urls))
         print(f"caption: {len(caption)} chars")
@@ -66,20 +71,25 @@ def main():
     # with this token /me is a system user, not the Instagram account
     uid = os.environ.get("IG_USER_ID") or call(
         "GET", "me/assigned_instagram_accounts", fields="id,username", access_token=token)["data"][0]["id"]
-    children = [call("POST", f"{uid}/media", image_url=u, is_carousel_item="true", access_token=token)["id"]
-                for u in urls]
-    carousel = call("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(children),
-                    caption=caption, access_token=token)["id"]
-    for _ in range(10):  # Meta suggests checking once a minute, max 5 minutes
-        status = call("GET", carousel, fields="status_code", access_token=token)["status_code"]
+    if reel:
+        # share_to_feed false keeps the grid free of duplicates (the carousel is already there); Meta: Reel appears in the Reels tab only
+        container = call("POST", f"{uid}/media", media_type="REELS", video_url=urls[0], caption=caption,
+                        share_to_feed="false", access_token=token)["id"]
+    else:
+        children = [call("POST", f"{uid}/media", image_url=u, is_carousel_item="true", access_token=token)["id"]
+                    for u in urls]
+        container = call("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(children),
+                        caption=caption, access_token=token)["id"]
+    for _ in range(20 if reel else 10):  # Meta suggests checking once a minute; video takes longer
+        status = call("GET", container, fields="status_code", access_token=token)["status_code"]
         if status == "FINISHED":
             break
         if status in ("ERROR", "EXPIRED"):
-            sys.exit(f"container {carousel} failed: {status}")
+            sys.exit(f"container {container} failed: {status}")
         time.sleep(30)
     else:
-        sys.exit(f"container {carousel} not ready after 5 minutes")
-    media_id = call("POST", f"{uid}/media_publish", creation_id=carousel, access_token=token)["id"]
+        sys.exit(f"container {container} not ready after {10 if reel else 5} minutes")
+    media_id = call("POST", f"{uid}/media_publish", creation_id=container, access_token=token)["id"]
 
     item["published_id"], item["published_on"] = media_id, today
     QUEUE.write_text(json.dumps(queue, indent=2) + "\n")
