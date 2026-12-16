@@ -1,0 +1,39 @@
+{
+  "title": "Quiz: the noise level where hearing protection is a must",
+  "pillar": "Event health & safety",
+  "slides": [
+    {
+      "type": "quiz",
+      "kicker": "Quick quiz",
+      "question": "At what daily noise level must UK employers make sure hearing protection is worn?"
+    },
+    {
+      "type": "stat",
+      "kicker": "Answer",
+      "big": "85",
+      "unit": "dB(A) daily or weekly exposure",
+      "body": "At this **upper action value**, employers must provide hearing protection, make sure it is worn and work to reduce the noise.",
+      "source": "HSE noise at work; Control of Noise at Work Regulations 2005"
+    },
+    {
+      "type": "point",
+      "kicker": "The other two numbers",
+      "title": "80 and 87",
+      "body": "**80 dB(A):** assess the risk, train staff, hearing protection available on request.\n**87 dB(A):** the limit, measured at the ear with hearing protection on. Never exceeded.",
+      "source": "HSE; EU Directive 2003/10/EC (EU-OSHA)"
+    },
+    {
+      "type": "cta",
+      "title": "Stewards, bar staff and crew count too.",
+      "body": "Follow for event safety you can use on site."
+    }
+  ],
+  "caption": "Quick quiz: at what daily noise level must UK employers make sure hearing protection is worn?\n\nThe answer is 85 dB(A), the upper exposure action value in the Control of Noise at Work Regulations 2005. At 80 dB(A), employers must assess the risk, train staff and offer hearing protection on request. 87 dB(A) is the limit: measured at the ear with hearing protection taken into account, it must never be exceeded. The EU noise directive uses the same three values.\n\nAt music events these rules cover the people working there: stewards, bar staff and crew.",
+  "hashtags": [
+    "#eventsafety",
+    "#noiseatwork",
+    "#hearingprotection",
+    "#healthandsafety",
+    "#eventprofs"
+  ]
+}

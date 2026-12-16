@@ -35,7 +35,7 @@ def call(method, path, **params):
 
 def next_due(queue, today):
     for item in queue:
-        if item.get("approved") and not item.get("published_id") and item["date"] <= today:
+        if item.get("approved") and not item.get("published_id") and not item.get("failed") and item["date"] <= today:
             return item
     return None
 
@@ -50,7 +50,7 @@ def main():
         return
 
     folder = ROOT / item["post"]
-    post = json.loads((folder / "post.json").read_text())
+    post = json.loads((folder / ("reel.json" if (folder / "reel.json").exists() else "post.json")).read_text())
     reel = item.get("type") == "reel"
     files = [folder / "reel.mp4"] if reel else sorted((folder / "slides").glob("*.jpg"))
     if reel:
@@ -67,6 +67,20 @@ def main():
         print(f"caption: {len(caption)} chars")
         return
 
+    try:
+        media_id = publish(urls, caption, reel)
+    except SystemExit as e:
+        if reel:  # a Reel Instagram won't take must not hold up the carousels behind it; delete "failed" to retry
+            item["failed"] = f"{today}: {e}"
+            QUEUE.write_text(json.dumps(queue, indent=2) + "\n")
+        raise
+
+    item["published_id"], item["published_on"] = media_id, today
+    QUEUE.write_text(json.dumps(queue, indent=2) + "\n")
+    print(f"published {item['post']} as media {media_id}")
+
+
+def publish(urls, caption, reel):
     token = os.environ["IG_ACCESS_TOKEN"]
     # with this token /me is a system user, not the Instagram account
     uid = os.environ.get("IG_USER_ID") or call(
@@ -89,11 +103,7 @@ def main():
         time.sleep(30)
     else:
         sys.exit(f"container {container} not ready after {10 if reel else 5} minutes")
-    media_id = call("POST", f"{uid}/media_publish", creation_id=container, access_token=token)["id"]
-
-    item["published_id"], item["published_on"] = media_id, today
-    QUEUE.write_text(json.dumps(queue, indent=2) + "\n")
-    print(f"published {item['post']} as media {media_id}")
+    return call("POST", f"{uid}/media_publish", creation_id=container, access_token=token)["id"]
 
 
 if __name__ == "__main__":

@@ -1,0 +1,38 @@
+{
+  "title": "Myth: hi-vis keeps you safe around vehicles",
+  "pillar": "Event health & safety",
+  "slides": [
+    {
+      "type": "myth",
+      "kicker": "Myth",
+      "text": "Hi-vis keeps you safe around site vehicles."
+    },
+    {
+      "type": "point",
+      "kicker": "Fact",
+      "title": "Hi-vis helps drivers see you. It does not stop a truck.",
+      "body": "HSE says the **most effective** way to protect people on foot is to separate them from vehicles, with entirely separate routes.",
+      "source": "HSE 'Separating pedestrians and vehicles'; WorkSafe NZ; Safe Work Australia"
+    },
+    {
+      "type": "point",
+      "kicker": "On your site",
+      "title": "Keep people and vehicles apart",
+      "body": "1. Separate vehicle and pedestrian routes.\n2. Barriers and clear markings between them.\n3. Marked crossing points with clear views.\n4. Keep people out of areas where vehicles are working.",
+      "source": "HSE 'Separating pedestrians and vehicles'; Safe Work Australia traffic management guide"
+    },
+    {
+      "type": "cta",
+      "title": "Separate first. Hi-vis on top.",
+      "body": "Follow for event safety you can use on site."
+    }
+  ],
+  "caption": "Hi-vis is on every event site. It helps drivers see you, but it does not stop a reversing truck.\n\nHSE says the most effective way to protect people on foot is to separate them from vehicles, with entirely separate routes. WorkSafe NZ and Safe Work Australia say the same.\n\nOn site: separate routes, barriers and markings, marked crossing points with clear views, and no one on foot where vehicles are working.",
+  "hashtags": [
+    "#eventsafety",
+    "#workplacetransport",
+    "#hse",
+    "#healthandsafety",
+    "#eventproduction"
+  ]
+}

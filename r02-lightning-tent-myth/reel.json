@@ -1,0 +1,38 @@
+{
+  "title": "Myth: a tent protects you from lightning",
+  "pillar": "Weather",
+  "slides": [
+    {
+      "type": "myth",
+      "kicker": "Myth",
+      "text": "A marquee, gazebo or tent will protect people from lightning."
+    },
+    {
+      "type": "point",
+      "kicker": "Fact",
+      "title": "Open shelters give no protection",
+      "body": "Tents, gazebos, picnic shelters and other open structures **do not protect** against lightning. Safe shelter is a substantial enclosed building or a **hard-topped vehicle** with the windows up.",
+      "source": "CDC 'Safety Guidelines: Lightning'; US National Weather Service; NOAA"
+    },
+    {
+      "type": "point",
+      "kicker": "For organisers",
+      "title": "Plan the shelter before the day",
+      "body": "If thunderstorms are forecast, CDC advice is to **postpone** the activity or make sure suitable safe shelter is readily available.",
+      "source": "CDC 'Safety Guidelines: Lightning'; NOAA lightning safety plan"
+    },
+    {
+      "type": "cta",
+      "title": "Know where your crowd will shelter.",
+      "body": "Follow for event safety you can use on site."
+    }
+  ],
+  "caption": "A marquee feels like shelter. In a thunderstorm it isn't.\n\nCDC and the US National Weather Service are clear: tents, gazebos, picnic shelters and other open structures give no protection from lightning. Safe shelter means a substantial enclosed building or a hard-topped vehicle with the windows up.\n\nIf thunderstorms are forecast, postpone, or make sure there is suitable safe shelter close by for everyone on site.",
+  "hashtags": [
+    "#eventsafety",
+    "#lightningsafety",
+    "#festivalsafety",
+    "#healthandsafety",
+    "#eventprofs"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Quiz: how long to wait after the last thunder",
+  "pillar": "Weather",
+  "slides": [
+    {
+      "type": "quiz",
+      "kicker": "Quick quiz",
+      "question": "The thunder has stopped. How long should you wait before restarting outdoor activity?"
+    },
+    {
+      "type": "stat",
+      "kicker": "Answer",
+      "big": "30",
+      "unit": "minutes after the last thunder",
+      "body": "Wait **at least 30 minutes** after the last thunder before anyone goes back outside. The US National Weather Service, NOAA and CDC all give the same rule.",
+      "source": "US National Weather Service; NOAA; CDC"
+    },
+    {
+      "type": "point",
+      "kicker": "When thunder roars",
+      "title": "Go indoors at the first thunder",
+      "body": "Get to a substantial building or a **hard-topped vehicle** as soon as you hear thunder, even if the sky above you is still blue.",
+      "source": "CDC 'Safety Guidelines: Lightning'; NOAA 'Lightning Safety'"
+    },
+    {
+      "type": "cta",
+      "title": "Put the 30-minute rule in your weather plan.",
+      "body": "Follow for event safety you can use on site."
+    }
+  ],
+  "caption": "Quick quiz for anyone running an outdoor event: the thunder has stopped, so when can people go back out?\n\nThe answer is at least 30 minutes after the last thunder. The US National Weather Service, NOAA and CDC all give the same rule.\n\nWhen thunder roars, go indoors: a substantial building or a hard-topped vehicle, even if the sky above you is still blue.",
+  "hashtags": [
+    "#eventsafety",
+    "#lightningsafety",
+    "#weathersafety",
+    "#healthandsafety",
+    "#eventprofs"
+  ]
+}

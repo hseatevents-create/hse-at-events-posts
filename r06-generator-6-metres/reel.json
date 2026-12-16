@@ -1,0 +1,47 @@
+{
+  "title": "Generators: 6 metres from openings",
+  "pillar": "Event health & safety",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Generators",
+      "title": "How close is too close to a tent?",
+      "sub": "Carbon monoxide has no colour and no smell."
+    },
+    {
+      "type": "stat",
+      "kicker": "Keep generators at least",
+      "big": "6",
+      "unit": "metres (20 ft) from doors, windows and vents",
+      "body": "Run generators **outdoors only**, at least 20 feet away, with the exhaust pointing away from openings.",
+      "source": "CDC carbon monoxide guidance; US CPSC"
+    },
+    {
+      "type": "point",
+      "kicker": "Never inside",
+      "title": "Not even with the doors open",
+      "body": "Do not run a generator inside a tent, marquee, garage or any enclosed or partly enclosed space, **even with doors and windows open**.",
+      "source": "CDC 'CO Poisoning Basics'; US CPSC"
+    },
+    {
+      "type": "point",
+      "kicker": "Warning signs",
+      "title": "You can't see or smell it",
+      "body": "Headache, dizziness, feeling sick, weakness and confusion can mean CO poisoning. Get people into **fresh air** and call emergency services.",
+      "source": "NHS 'Carbon monoxide poisoning'; CDC 'CO Poisoning Basics'"
+    },
+    {
+      "type": "cta",
+      "title": "Check where your generators sit.",
+      "body": "Follow for event safety you can use on site."
+    }
+  ],
+  "caption": "Generators keep events running, and they make carbon monoxide, which you cannot see or smell.\n\nCDC and the US Consumer Product Safety Commission give the same distance: outdoors only, at least 20 feet (about 6 m) from doors, windows and vents, with the exhaust pointing away. Never inside a tent, marquee or other enclosed or partly enclosed space, even with the doors open.\n\nHeadache, dizziness, feeling sick, weakness or confusion can be CO poisoning: get people into fresh air and call emergency services.",
+  "hashtags": [
+    "#eventsafety",
+    "#carbonmonoxide",
+    "#generatorsafety",
+    "#healthandsafety",
+    "#eventproduction"
+  ]
+}

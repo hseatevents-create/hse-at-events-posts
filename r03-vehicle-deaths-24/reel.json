@@ -1,0 +1,40 @@
+{
+  "title": "24 workers killed by moving vehicles",
+  "pillar": "Event health & safety",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Site vehicles",
+      "title": "The second most common way workers are killed in Great Britain",
+      "sub": "Vehicles are on site at almost every build and de-rig."
+    },
+    {
+      "type": "stat",
+      "kicker": "Great Britain, 2025/26",
+      "big": "24",
+      "unit": "workers killed by a moving vehicle",
+      "body": "Being struck by a moving vehicle was the **second most common** kind of fatal accident at work. Only falls from height killed more: 31.",
+      "source": "HSE work-related fatal injuries 2025/26"
+    },
+    {
+      "type": "point",
+      "kicker": "At events",
+      "title": "Keep people and vehicles apart",
+      "body": "During build and de-rig, trucks, vans, forklifts and telehandlers share the site with crew on foot. Use **separate routes**, barriers and marked crossing points.",
+      "source": "HSE 'Separating pedestrians and vehicles'; WorkSafe NZ; Safe Work Australia"
+    },
+    {
+      "type": "cta",
+      "title": "Plan your site traffic like you plan your stage.",
+      "body": "Follow for event safety you can use on site."
+    }
+  ],
+  "caption": "24 workers in Great Britain were killed by a moving vehicle in 2025/26. That made it the second most common kind of fatal accident at work, after falls from height (31), in HSE's figures.\n\nEvent sites are busiest with vehicles when the audience isn't there: build and de-rig, when trucks, vans, forklifts and telehandlers work among crew on foot.\n\nThe main control is keeping people and vehicles apart: separate routes, barriers and marked crossing points.",
+  "hashtags": [
+    "#eventsafety",
+    "#workplacetransport",
+    "#hse",
+    "#healthandsafety",
+    "#eventproduction"
+  ]
+}

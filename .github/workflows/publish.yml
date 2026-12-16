@@ -24,8 +24,9 @@ jobs:
           BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
         run: python3 _tools/publish.py
       - name: Save queue
+        if: always()  # also saves a Reel marked failed, so it doesn't block the queue
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add _tools/queue.json
-          git diff --cached --quiet || (git commit -m "Mark post as published" && git push)
+          git diff --cached --quiet || (git commit -m "Update queue after publish run" && git push)

@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Turn a post into an animated, faceless 9:16 Reel: <post>/reel.mp4.
+"""Render a Reel-only post (folder r*/ with reel.json + sources.md) as an animated, faceless 9:16 video: reel.mp4.
 
-Each slide becomes a scene: words pop in, numbers slam and count up, "per m²" stats get a
-1 m² square filling with people, a progress bar runs along the top, and a generated
-soundtrack (beat + whooshes; no beat on case studies) is mixed in. Text comes from post.json,
-so the Reel says exactly what the checked carousel says.
+Reels carry their own topics, not repeats of the carousels. Scenes (reel.json "slides"):
+  cover {kicker,title,sub}  quiz {kicker,question}  myth {kicker,text}
+  stat {kicker,big,unit,body,source}  point {kicker,title,body,source}  cta {title,body}
+Words pop in, numbers slam and count up, "per m²" stats get a 1 m² square filling with people,
+quizzes count down 3-2-1, myths get stamped FALSE, and a generated soundtrack is mixed in
+(beat + whooshes; no beat on case studies). reel.json goes through the same checks as carousels.
 
-Needs ffmpeg, Node 22+ and Google Chrome. Run on your Mac after editing post.json, then commit.
+Needs ffmpeg, Node 22+ and Google Chrome. Run on your Mac after editing reel.json, then commit.
 
 Usage:
-  python3 reel.py 01-crowd-density      # one post
-  python3 reel.py                       # every post
+  python3 reel.py r01-lightning-quiz    # one Reel
+  python3 reel.py                       # every r*/ Reel
 """
 import html, json, math, random, re, struct, subprocess, sys, tempfile, wave
 from pathlib import Path
@@ -65,6 +67,16 @@ h2{font-size:70px;line-height:1.1;font-weight:900;letter-spacing:-1px;margin-bot
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .handle{margin-top:60px;font-size:58px;font-weight:900;color:%(accent)s;animation:pulse 1s ease-in-out both}
 @keyframes pulse{0%%{opacity:0;transform:scale(.6)}50%%{opacity:1;transform:scale(1.12)}100%%{transform:none}}
+.kick.bad{color:#FF5A5F}.kick.good{color:#3DDC84}
+.strike{text-decoration:line-through;text-decoration-thickness:12px;text-decoration-color:transparent;animation:strike .35s ease-out both}
+@keyframes strike{to{text-decoration-color:#FF5A5F;opacity:.55}}
+.stamp{align-self:flex-start;margin-top:56px;border:8px solid #FF5A5F;color:#FF5A5F;font-size:80px;font-weight:900;letter-spacing:6px;
+ padding:4px 30px;border-radius:14px;transform:rotate(-8deg);animation:stamp .4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{opacity:0;transform:rotate(-8deg) scale(3)}to{opacity:1;transform:rotate(-8deg)}}
+.ring{position:relative;width:250px;height:250px;margin-top:70px;border:10px solid %(accent)s;border-radius:50%%;animation:fade .3s both}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;font-weight:900;color:%(accent)s;
+ animation:tick .75s ease-out both}
+@keyframes tick{0%%{opacity:0;transform:scale(2)}15%%{opacity:1;transform:none}85%%{opacity:1}100%%{opacity:0;transform:scale(.7)}}
 .save{width:120px;height:150px;margin-bottom:50px;animation:bounce .7s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes bounce{from{opacity:0;transform:translateY(-200px)}to{opacity:1;transform:none}}
 """
@@ -102,6 +114,10 @@ def nwords(*texts):
 def duration(s):
     if s["type"] in ("cover", "cta"):
         return 3.2
+    if s["type"] == "myth":
+        return 4.0
+    if s["type"] == "quiz":  # question, then a 3-2-1 countdown
+        return 3.5 + .06 * nwords(s["question"])
     # reading time for the body, kept within what a Reel viewer will sit through
     return min(6.5, max(3.4, 1.6 + 0.12 * nwords(s.get("title"), s.get("unit"), s.get("body"))))
 
@@ -121,7 +137,8 @@ def dots(n, t0):
 def scene(s, i, t0, t1, counters, hits):
     a = (f'animation:sout .3s ease-in {t1 - .3:.3f}s forwards' if i == 0 else  # cover is up from frame 1: hook + thumbnail
          f'animation:sin .35s cubic-bezier(.2,.9,.3,1) {t0:.3f}s both,sout .3s ease-in {t1 - .3:.3f}s forwards')
-    kick = (f'<div class="kick" style="animation-delay:{t0 + .1:.2f}s">{html.escape(s["kicker"])}</div>'
+    tone = {"myth": " bad", "fact": " good"}.get(s.get("kicker", "").lower(), "")
+    kick = (f'<div class="kick{tone}" style="animation-delay:{t0 + .1:.2f}s">{html.escape(s["kicker"])}</div>'
             if s.get("kicker") else "")
     src = (f'<div class="src" style="animation-delay:{t0 + 1:.2f}s">Source: {html.escape(s["source"])}</div>'
            if s.get("source") else "")
@@ -132,7 +149,7 @@ def scene(s, i, t0, t1, counters, hits):
         inner = f'{kick}<h1>{title}</h1><div class="sub">{sub}</div>'
     elif t == "stat":
         big = s["big"]
-        hits.append(t0 + .25)
+        hits.append((t0 + .25, "hit"))
         if big.isdigit():
             counters.append({"id": f"n{i}", "t0": t0 + .25, "dur": .7, "to": int(big)})
         nums = [int(x) for x in re.findall(r"\d+", big)]
@@ -147,6 +164,17 @@ def scene(s, i, t0, t1, counters, hits):
         title, n = words(s["title"], t0 + .25, .07)
         body, _ = words(s.get("body", ""), t0 + .45 + n * .07, .035)
         inner = f'{kick}<h2>{title}</h2><div class="body">{body}</div>{src}'
+    elif t == "quiz":
+        q, n = words(s["question"], t0 + .25, .06)
+        c0 = t0 + .6 + n * .06
+        nums = "".join(f'<b style="animation-delay:{c0 + k * .75:.2f}s">{3 - k}</b>' for k in range(3))
+        hits.extend((c0 + k * .75, "tick") for k in range(3))
+        inner = f'{kick}<h2>{q}</h2><div class="ring" style="animation-delay:{c0 - .2:.2f}s">{nums}</div>'
+    elif t == "myth":
+        # plain text, not word spans: a line-through does not cross inline-block children
+        hits.append((t0 + 1.7, "hit"))
+        inner = (f'{kick}<h2 class="strike" style="animation-delay:{t0 + 1.6:.2f}s">{html.escape(s["text"])}</h2>'
+                 f'<div class="stamp" style="animation-delay:{t0 + 1.7:.2f}s">FALSE</div>')
     elif t == "cta":
         title, n = words(s["title"], t0 + .45, .08)
         body, _ = words(s.get("body", ""), t0 + .6 + n * .08, .04)
@@ -202,8 +230,11 @@ def soundtrack(path, total, cuts, hits, calm):
             st[0] += (.04 + .5 * math.sin(math.pi * p)) * (rng.uniform(-1, 1) - st[0])
             return (.25 if calm else .45) * st[0] * math.sin(math.pi * p) ** 2
         add(c - .4, .55, whoosh)
-    for h in hits:  # impact when a number slams in
-        add(h, .6, lambda x: .5 * math.sin(2 * math.pi * 62 * x) * math.exp(-x * 6) + .15 * rng.uniform(-1, 1) * math.exp(-x * 30))
+    for h, kind in hits:
+        if kind == "tick":  # countdown click
+            add(h, .12, lambda x: .35 * math.sin(2 * math.pi * 1400 * x) * math.exp(-x * 45))
+        else:  # impact when a number or stamp slams in
+            add(h, .6, lambda x: .5 * math.sin(2 * math.pi * 62 * x) * math.exp(-x * 6) + .15 * rng.uniform(-1, 1) * math.exp(-x * 30))
     peak = max(1e-9, max(abs(v) for v in buf))
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1)
@@ -213,7 +244,11 @@ def soundtrack(path, total, cuts, hits, calm):
 
 
 def make(name):
-    post = json.loads((ROOT / name / "post.json").read_text())
+    post = json.loads((ROOT / name / "reel.json").read_text())
+    sys.path.insert(0, str(TOOLS))
+    from render import check  # same rules as carousels: sources on facts, max 5 hashtags, no em dash
+    errs = check(post, name)
+    assert not errs, "\n".join(errs)
     doc, total, cuts, hits = page(post)
     calm = any("case study" in s.get("kicker", "").lower() for s in post["slides"])
     out = ROOT / name / "reel.mp4"
@@ -240,5 +275,5 @@ def make(name):
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or sorted(p.parent.name for p in ROOT.glob("[0-9]*/post.json")):
+    for name in sys.argv[1:] or sorted(p.parent.name for p in ROOT.glob("r[0-9]*/reel.json")):
         make(name)
