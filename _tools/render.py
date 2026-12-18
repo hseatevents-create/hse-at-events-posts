@@ -15,11 +15,11 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 W, H = 1080, 1350
 
 
-def check(post, name):
-    """Instagram limits + our own rules. Returns list of problems."""
+def check(post, name, carousel=True):
+    """Instagram limits + our own rules. Returns list of problems. carousel=False: a Reel with no slides."""
     errs = []
     slides = post.get("slides", [])
-    if not 2 <= len(slides) <= 10:  # API docs say 20, but 10 is the safe limit many clients still enforce
+    if carousel and not 2 <= len(slides) <= 10:  # API docs say 20, but 10 is the safe limit many clients still enforce
         errs.append(f"{name}: carousel needs 2-10 slides, has {len(slides)}")
     if len(post.get("caption", "")) + len(" ".join(post.get("hashtags", []))) > 2200:
         errs.append(f"{name}: caption + hashtags over 2200 chars")

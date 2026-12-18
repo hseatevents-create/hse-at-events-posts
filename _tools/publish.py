@@ -10,9 +10,14 @@ Env vars:
   IG_USER_ID       optional; if empty, the first account from me/assigned_instagram_accounts
   BASE_URL         public URL of this folder, e.g. https://raw.githubusercontent.com/<you>/<repo>/main
 
+A queue item with "at": "HH:MM" (UTC) is a one-off timed post, outside the daily routine: the
+workflow's extra run at that time publishes it with --timed-only. If that run is missed, the next
+daily run posts it first.
+
 Usage:
-  python3 publish.py --dry-run   # show what would be posted, check images exist; no API calls
-  python3 publish.py             # publish one post (if one is due) and update queue.json
+  python3 publish.py --dry-run       # show what would be posted, check images exist; no API calls
+  python3 publish.py                 # publish one post (if one is due) and update queue.json
+  python3 publish.py --timed-only    # only timed ("at") posts that are due
 """
 import datetime, json, os, sys, time, urllib.parse, urllib.request
 from pathlib import Path
@@ -33,20 +38,22 @@ def call(method, path, **params):
         sys.exit(f"Instagram API error on {path}: {e.code} {e.read().decode()[:500]}")
 
 
-def next_due(queue, today):
-    for item in queue:
-        if item.get("approved") and not item.get("published_id") and not item.get("failed") and item["date"] <= today:
-            return item
-    return None
+def next_due(queue, now, timed_only=False):
+    """now: "YYYY-MM-DDTHH:MM" UTC. Timed posts that are due go first; --timed-only takes nothing else."""
+    ready = [i for i in queue if i.get("approved") and not i.get("published_id") and not i.get("failed")
+             and f'{i["date"]}T{i.get("at", "00:00")}' <= now]
+    timed = [i for i in ready if i.get("at")]
+    return (timed or ([] if timed_only else ready) or [None])[0]
 
 
 def main():
     dry = "--dry-run" in sys.argv
     queue = json.loads(QUEUE.read_text())
-    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-    item = next_due(queue, today)
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    today = now[:10]
+    item = next_due(queue, now, timed_only="--timed-only" in sys.argv)
     if not item:
-        print("nothing due: no approved, unpublished post dated today or earlier")
+        print("nothing due: no approved, unpublished post dated (and timed) now or earlier")
         return
 
     folder = ROOT / item["post"]

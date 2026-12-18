@@ -259,7 +259,13 @@ def make(name):
         subprocess.run(["node", str(TOOLS / "capture.mjs"), str(tmp / "reel.html"), str(tmp / "frames"), str(FPS), f"{total:.3f}"],
                        check=True)
         soundtrack(tmp / "audio.wav", total, cuts, hits, calm)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(tmp / "frames" / "%05d.jpg"),
+        dur = encode(tmp, out, total)
+    print(f"{name}: reel.mp4 {dur:.1f}s, {out.stat().st_size // 1024} KB" + (" (calm audio)" if calm else ""))
+
+
+def encode(tmp, out, total):
+    """tmp/frames/%05d.jpg + tmp/audio.wav -> out (H.264 + AAC), checked against Instagram's Reels specs."""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(tmp / "frames" / "%05d.jpg"),
                         "-i", str(tmp / "audio.wav"), "-c:v", "libx264", "-profile:v", "high", "-crf", "20",
                         "-maxrate", "8M", "-bufsize", "16M", "-g", "60", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out)],
@@ -271,7 +277,7 @@ def make(name):
     dur = float(p["format"]["duration"])
     assert (v["codec_name"], v["width"], v["height"], a["codec_name"]) == ("h264", 1080, 1920, "aac"), p
     assert 3 <= dur <= 900 and abs(dur - total) < .5, dur
-    print(f"{name}: reel.mp4 {dur:.1f}s, {out.stat().st_size // 1024} KB" + (" (calm audio)" if calm else ""))
+    return dur
 
 
 if __name__ == "__main__":
