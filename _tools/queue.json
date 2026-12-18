@@ -109,8 +109,22 @@
     "published_id": null
   },
   {
+    "post": "sim02-gate-panels",
+    "type": "reel",
+    "date": "2026-12-31",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "14-work-at-height",
     "date": "2027-01-01",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "sim07-van-in-exit-route",
+    "type": "reel",
+    "date": "2027-01-02",
     "approved": true,
     "published_id": null
   },
@@ -121,8 +135,22 @@
     "published_id": null
   },
   {
+    "post": "sim03-biggest-exit",
+    "type": "reel",
+    "date": "2027-01-05",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "06-standing-capacity-calc",
     "date": "2027-01-06",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "sim06-voice-alarm",
+    "type": "reel",
+    "date": "2027-01-07",
     "approved": true,
     "published_id": null
   },
@@ -133,14 +161,56 @@
     "published_id": null
   },
   {
+    "post": "sim05-two-way-lanes",
+    "type": "reel",
+    "date": "2027-01-09",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "07-dim-ice-model",
     "date": "2027-01-11",
     "approved": true,
     "published_id": null
   },
   {
+    "post": "sim08-exit-maths",
+    "type": "reel",
+    "date": "2027-01-12",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "10-case-itaewon-2022",
     "date": "2027-01-13",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "sim09-exits-apart",
+    "type": "reel",
+    "date": "2027-01-14",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "sim04-merging-routes",
+    "type": "reel",
+    "date": "2027-01-16",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "sim11-fenced-yard",
+    "type": "reel",
+    "date": "2027-01-19",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "sim10-more-tickets",
+    "type": "reel",
+    "date": "2027-01-21",
     "approved": true,
     "published_id": null
   }
