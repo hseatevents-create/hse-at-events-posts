@@ -1,0 +1,12 @@
+{
+  "title": "Crowd simulation: twice the tickets, same exits",
+  "pillar": "Crowd safety",
+  "caption": "Same hall, same two 2.4 m exits. Top run: 180 people. Bottom run: 360.\n\nEveryone out: 0:32 against 0:58. Six random crowds gave 0:30 to 0:33 against 0:56 to 0:58. Twice the crowd took 1.8 times as long, because the queue at the doors, not the walk, sets the time.\n\nWhy it matters: floor space is only one limit on how many tickets you can sell. Under the UK Green Guide method a venue's capacity is the lowest of its holding, entry, exit and emergency exit figures. Add tickets without adding exit width and the time to clear the venue grows with every sale.\n\nBefore you raise a capacity, redo the exit sum, not just the floor area.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue.\n\nSave this for your next capacity decision.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#evacuation",
+    "#eventprofs"
+  ]
+}

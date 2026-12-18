@@ -1,0 +1,12 @@
+{
+  "title": "Crowd simulation: does the Green Guide exit maths hold?",
+  "pillar": "Crowd safety",
+  "caption": "600 people, one 3 m exit. The UK Green Guide rate for a level route is 82 people per metre per minute, so the maths says 600 ÷ (82 × 3) = 2.4 minutes, about 2:26.\n\nWe ran it. Everyone was out in 2:13. Six random crowds gave 2:09 to 2:13, within about 10% of the maths.\n\nWhy it matters: this is the sum behind exit capacity in UK guidance, and a crowd model built from physics lands close to it. The 82 is a maximum for design. Alcohol, weather and the condition of the route all slow real crowds down, which is why designing below it gives a more comfortable exit.\n\nDo the sum for every exit on your site: people ÷ (82 × width in metres) = minutes.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue. Door flow in the model came out at 94 people per metre per minute.\n\nSave this for your next capacity calculation.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#evacuation",
+    "#eventprofs"
+  ]
+}

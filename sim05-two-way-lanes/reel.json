@@ -1,0 +1,12 @@
+{
+  "title": "Crowd simulation: lanes form in a two-way corridor",
+  "pillar": "Crowd safety",
+  "caption": "300 people in a 5 m corridor: orange walking right, blue walking left. Nobody tells them where to walk, yet they sort themselves into lanes. We measured it: of the people walking close beside or behind someone, 92% or more were heading the same way, in all six random crowds we ran.\n\nResearchers see the same thing in lab experiments with real people. They also found lanes break down when people walk at different speeds, and once a lane breaks, people have to dodge head-on again.\n\nWhy it matters: HSE lists reverse and cross flows in a dense crowd as a hazard. Lanes help at low density, but on a busy route in and out at the same time, a barrier or steward line between the two directions keeps the lanes from collapsing.\n\nIn the model the cost was small at this density: an average 28 s to walk the 34 m corridor two-way, 27 s one-way. Lab studies disagree on how much two-way flow costs when it gets busier.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue. People here also step aside for oncoming walkers and have a small random sway, as real walkers do.\n\nSave this for your next ingress and egress plan.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#evacuation",
+    "#eventprofs"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Crowd simulation: three exits, one fire",
+  "pillar": "Crowd safety",
+  "caption": "300 people, three 2.4 m exits, one fire. Top run: two of the exits sit side by side and the fire blocks both, leaving one. Bottom run: the same three exits spread around the room. The fire blocks one, two are left.\n\nEveryone out: 1:31 against 0:50. Six random crowds gave 1:31 to 1:33 against 0:48 to 0:50.\n\nWhy it matters: exits that sit together can be lost to the same fire. UK building guidance wants alternative escape routes at least 45 degrees apart, US codes want exits at least half the room's diagonal apart, and one UK fire service counts two exits close enough to share a fire as a single exit.\n\nWhen you place exits on a site plan, spread them out, not just add them.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue.\n\nSave this for your next site plan.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#evacuation",
+    "#eventprofs"
+  ]
+}

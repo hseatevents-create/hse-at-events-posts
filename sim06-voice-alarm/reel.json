@@ -1,0 +1,12 @@
+{
+  "title": "Crowd simulation: alarm sound vs voice message",
+  "pillar": "Crowd safety",
+  "caption": "Same room, same 200 people, same exit. Top run: an alarm sound only. Bottom run: a pre-recorded voice message telling people to leave.\n\nEach person starts moving at a random time. The averages come from a review of drills and real fires: 1.68 minutes to respond to an alarm sound, 0.68 minutes to a voice message.\n\nEveryone out: 3:26 against 1:40. Six random crowds gave 3:26 to 3:35 against 1:36 to 1:40. Watch how long people stand still in the top run. Most of the difference is time spent before anyone starts walking.\n\nWhy it matters: monitored evacuations found voice messages gave shorter and more reliable responses than sounders, and a bell is often not recognised as a call to leave. At an event, a clear spoken instruction from the PA or stewards gets people moving.\n\nWrite your evacuation announcement now, not on the night.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue.\n\nSave this for your emergency plan.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#evacuation",
+    "#eventprofs"
+  ]
+}

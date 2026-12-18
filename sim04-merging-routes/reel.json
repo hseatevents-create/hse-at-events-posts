@@ -1,0 +1,12 @@
+{
+  "title": "Crowd simulation: two routes join into one",
+  "pillar": "Crowd safety",
+  "caption": "Two 2.5 m exit routes, 200 people on each, meet and continue as one route. Top run: the joined route is only 2.5 m wide. Bottom run: it is 5.5 m, as wide as both routes together.\n\nTime until all 400 are through: 2:16 against 1:44. Six random crowds gave 2:15 to 2:17 against 1:44 to 1:47. Watch the red build up where the routes meet in the top run.\n\nWhy it matters: a route can be the right width on its own and still turn into a pinch point where another route joins it. UK guidance says exit routes should not narrow along their length, and a final exit should be at least as wide as the escape routes it serves.\n\nOn your site plan, follow each exit route to the end and check the width where routes meet.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue.\n\nSave this for your next site plan review.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#evacuation",
+    "#eventprofs"
+  ]
+}

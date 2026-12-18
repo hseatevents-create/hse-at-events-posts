@@ -1,0 +1,12 @@
+{
+  "title": "Crowd simulation: lose the biggest exit",
+  "pillar": "Crowd safety",
+  "caption": "300 people, three exits: one 4 m, two 2 m. Top run: all three open, everyone out in 0:37. Bottom run: a fire blocks the 4 m exit and everyone uses their nearest open exit. Everyone out in 1:03.\n\nSix random crowds gave 0:34 to 0:37 with all exits open, 0:59 to 1:03 with the biggest one gone.\n\nWhy it matters: fire services and UK design guidance check exit capacity with the largest exit taken out of the sum, because a fire can make any one exit unusable. If your plan only works with every exit open, it does not work.\n\nWhen you add up exit widths for your capacity, leave the biggest one out and see if the number still holds.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue.\n\nSave this for your next capacity calculation.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#evacuation",
+    "#eventprofs"
+  ]
+}
