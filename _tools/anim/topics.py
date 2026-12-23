@@ -364,8 +364,27 @@ def rcd():
     }
 
 
+def dry_tree():
+    kw, kettle = 7362, 3
+    assert round(kw / kettle) == 2454
+    ign, peak = 3.2, 12.2
+    return {
+        "js": "tree3d", "len": 17, "kick": "REAL FIRE TEST · RE-DRAWN IN 3D", "title": "Which one is dry?",
+        "theme": {"bg": "#050A1C", "fg": "#F4F7FF", "muted": "#9DB0D8", "accent": "#FFB84D", "font": 'Copperplate, "Avenir Next"', "h1": 64, "ok": "#5CF0A0"},
+        "data": {"ign": ign, "peak": peak, "out": 5.8},
+        "captions": [(0, 3, "Cut the same day. One got no water.", "#9DB0D8"), (ign, 5.7, "A small flame touches both.", "#F4F7FF"), (5.9, 8.7, "With water: it goes out by itself.", "#5CF0A0"),
+                     (8.9, peak - .1, "Without water: it climbs the tree.", "#FFB84D"), (peak, 14.6, "31 seconds. The whole tree.", "#FF8A5A"), (14.8, 17, "That is about 2,450 kettles at once.", "#FF8A5A")],
+        "sound": {"bed": "musicbox", "ign": ign, "peak": peak, "fx": [[ign, "pop"], [5.8, "splash"], [peak - .5, "whoosh", .8], [peak, "crash"], [peak + .1, "hit"]], "card": ["bell", 79]},
+        "card": {"rows": [("DRY TREE, 31 SECONDS", "7,362 kW", ""), ("WATERED TREE, 3 TRIES", "went out", "ok")],
+                 "text": "Water it every day. 1 m from any heat. Never in front of an exit. Lights off when you close.",
+                 "small": "Peak heat measured by NIST (Technical Note 2131): one dry and one watered 2.1 m Douglas fir, cut four weeks before, each in a mock room corner with a chair and a shelf. One test each, not a forecast for your tree. "
+                          "The clock is for the dry tree and runs about 3 times faster than life. The spread between start and peak is drawn, not measured. Kettle = 3 kW."},
+    }
+
+
 TOPICS = {"a01-gazebo-wind": gazebo_wind, "a02-dropped-spanner": drop, "a03-flash-to-bang": lightning, "a04-stopping-distance": stopping,
           "a05-sling-angle": sling, "a06-crowd-density-3d": density, "a07-noise-time": noise,
           "a08-rain-on-roof": rain, "a09-coiled-cable": cable, "a10-forklift-tip": forklift, "a11-bbq-in-tent": bbqco, "a12-entry-lanes": queue,
           "a13-food-left-out": bacteria, "a14-ladder-angle": ladder, "a15-fire-growth": fire, "a16-push-on-rail": push, "a17-hot-car": car,
-          "a18-reversing-blind-spot": radar, "a19-lift-close": lift, "a20-fuse-or-rcd": rcd}
+          "a18-reversing-blind-spot": radar, "a19-lift-close": lift, "a20-fuse-or-rcd": rcd,
+          "a21-dry-christmas-tree": dry_tree}
