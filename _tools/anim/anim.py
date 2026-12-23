@@ -43,6 +43,18 @@ const curve = (pts, t) => {{  // smooth value through [time, value] points
   return pts.at(-1)[1];
 }};
 const hash = (n) => {{ const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }};
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, p) => a + (b - a) * p;
+const ln = (pts, w, c, a = 1) => {{ ctx.globalAlpha = a; ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.globalAlpha = 1; }};
+const pg = (pts, c, a = 1) => {{ ctx.globalAlpha = a; ctx.fillStyle = c; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }};
+const dot = (x, y, r, c, a = 1) => {{ ctx.globalAlpha = a; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1; }};
+const rr = (x, y, w, h, r, c, a = 1) => {{ ctx.globalAlpha = a; ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.globalAlpha = 1; }};
+// standing or walking figure, feet at (x, y), total height h; lean in px at the head, hands = [[dx, dy], ...] from the shoulder in units of h
+const human = (x, y, h, c, {{ lean = 0, walk = 0, hands = [[.1, .3], [-.1, .3]], hat = null, skin = c }} = {{}}) => {{
+  const w = h * .085, hip = [x + lean * .45, y - h * .47], sh = [x + lean * .85, y - h * .78], st = Math.sin(walk) * h * .16;
+  ln([[x + st, y], [(x + st + hip[0]) / 2 + h * .02, y - h * .24], hip], w, c); ln([[x - st, y], [(x - st + hip[0]) / 2 + h * .02, y - h * .24], hip], w, c); ln([hip, sh], h * .17, c);
+  hands.forEach(([a, b]) => ln([sh, [sh[0] + a * h * .5 - .02 * h, sh[1] + b * h * .5 + .03 * h], [sh[0] + a * h, sh[1] + b * h]], w * .8, c));
+  dot(x + lean, y - h * .925, h * .075, skin); if (hat) {{ ctx.fillStyle = hat; ctx.beginPath(); ctx.arc(x + lean, y - h * .94, h * .088, Math.PI, 0); ctx.fill(); ctx.fillRect(x + lean - h * .1, y - h * .95, h * .2, h * .024); }}
+}};
 {(HERE / (tp["js"] + ".js")).read_text()}
 function seek(t) {{
   document.getAnimations().forEach((a) => {{ a.pause(); a.currentTime = t * 1000; }});

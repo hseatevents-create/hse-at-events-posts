@@ -1,0 +1,12 @@
+{
+  "title": "Entry lane maths animation: 4 lanes or 8",
+  "pillar": "Crowd planning",
+  "caption": "3,000 people arrive in one hour. Every bag check takes 10 seconds. Do you open 4 lanes or 8?\n\nOne lane does 6 people a minute. 50 people a minute are arriving.\n\n4 lanes: 1,560 people are still outside after an hour. They need another 65 minutes.\n8 lanes: 120 people outside. About 3 more minutes.\n\nDouble the lanes, and the queue is 13 times shorter. That happens because the queue only grows when people come faster than you can check them.\n\nWork out your own:\n1. Time 20 real checks with a stopwatch. Use the average.\n2. People per minute at the busiest time divided by checks per minute per lane = lanes you need.\n3. Round up and add spare lanes for a slow scanner or a sick steward.\n4. Plan where the queue will stand, away from traffic.\n5. Watch it live. If the queue grows for 10 minutes, open more lanes.\n\nHere people arrive evenly. Real crowds come in peaks, often just before the show, so plan for the peak. The UK Green Guide also sets an upper limit of 660 people an hour for any entry point, even a fast one.\n\nFollow for a new safety video every day.",
+  "hashtags": [
+    "#eventsafety",
+    "#crowdmanagement",
+    "#eventplanning",
+    "#eventprofs",
+    "#crowdsafety"
+  ]
+}

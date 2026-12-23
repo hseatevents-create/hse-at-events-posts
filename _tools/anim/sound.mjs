@@ -20,6 +20,13 @@ const V = {
   bass: (t, n, d, g = 1) => { const f = lp(.09); add(t, d, (x) => f(2 * ((x * hz(n)) % 1) - 1) * Math.min(1, x * 200) * Math.min(1, (d - x) * 60), .34 * g); },
   pad: (t, notes, d, g = 1, c = .03) => notes.forEach((n, i) => { const f = lp(c); add(t, d, (x) => f(((x * hz(n)) % 1) + ((x * hz(n) * 1.006) % 1) - 1) * Math.min(1, x / .8) * Math.min(1, (d - x) / .8), .2 * g, (i % 2 ? .35 : -.35)); }),
   bell: (t, n, g = 1) => add(t, 2, (x) => sin(TAU * hz(n) * x + 2.2 * exp(-x * 5) * sin(TAU * hz(n) * 2.76 * x)) * exp(-x * 2.6), .14 * g),
+  sq: (t, n, d = .12, g = 1, duty = .5) => add(t, d, (x) => ((x * hz(n)) % 1 < duty ? 1 : -1) * Math.min(1, (d - x) * 90), .09 * g, (n % 7) / 12 - .25),
+  organ: (t, n, d = .3, g = 1) => add(t, d, (x) => (sin(TAU * hz(n) * x) + .5 * sin(TAU * hz(n) * 2 * x) + .3 * sin(TAU * hz(n) * 3 * x)) * Math.min(1, x * 80) * Math.min(1, (d - x) * 30), .1 * g, (n % 7) / 10 - .3),
+  brass: (t, n, d = .25, g = 1) => { const f = lp(.2); add(t, d, (x) => f(2 * ((x * hz(n)) % 1) - 1, .05 + .3 * Math.min(1, x * 14) * (1 - x / d)) * Math.min(1, x * 90) * Math.min(1, (d - x) * 40), .3 * g, (n % 5) / 8 - .25); },
+  taiko: (t, g = 1, h = 62) => add(t, .9, (x) => sin(TAU * (h * x + .5 * (1 - exp(-x * 18)))) * exp(-x * 5) + rnd() * exp(-x * 90) * .4, .6 * g),
+  shaker: (t, g = 1) => add(t, .07, (x) => rnd() * sin(Math.PI * x / .07) ** 2, .1 * g, .35),
+  ride: (t, g = 1) => { let p = 0; add(t, .5, (x) => { const n = rnd(), v = n - p; p = n; return (v * .5 + sin(TAU * 5230 * x) * .12 + sin(TAU * 7411 * x) * .1) * exp(-x * 9); }, .07 * g, .3); },
+  crackle: (rate, g = 1) => { for (let t = 0; t < T; t += -Math.log(Math.abs(rnd()) + 1e-4) / rate) add(t, .02, (x) => rnd() * exp(-x * 320), g * (.08 + .2 * Math.abs(rnd()) ** 3), rnd() * .6); },
 };
 const every = (step, fn, from = 0, to = T) => { for (let i = 0; from + i * step < to - .05; i++) fn(from + i * step, i); };
 const BEDS = {
@@ -38,7 +45,26 @@ const BEDS = {
       V.kick(t, .7); if (k > 0 && i % 2) V.snare(t, .9); if (k > 1) { V.hat(t); V.hat(t + b / 2); } if (k > 2) [0, .5, .75].forEach((q) => V.tom(t + q * b, [43, 48, 50][Math.floor(q * 4) % 3], .45)); if (k > 3) V.bass(t, [36, 36, 39, 34][i % 4], b * .8, .8); if (k > 4) [.25, .5, .75].forEach((q) => V.snare(t + q * b, .35)); }); },
   synthwave() { const b = 60 / 108, ch = [33, 33, 29, 31]; every(b / 2, (t, i) => V.bass(t, ch[Math.floor(i / 8) % 4] + (i % 2 ? 12 : 0), b * .42, .9)); every(b, (t, i) => { V.kick(t, .8); if (i % 2) V.snare(t, .9); });
     every(b * 4, (t, i) => V.pad(t, [[57, 60, 64], [57, 60, 64], [53, 57, 60], [55, 59, 62]][i % 4], b * 4 + .3, .5, .08)); every(b / 4, (t, i) => V.pluck(t, [69, 72, 76, 81, 76, 72][i % 6] + [0, 0, -4, -2][Math.floor(i / 16) % 4], .3, 12)); },
+  puddles() { const b = 60 / 88, m = [72, 79, 76, 84, 81, 74, 79, 72, 69, 76, 81, 74]; let a = lp(.3); add(0, T, (x) => a(rnd()) * (.04 + .06 * Math.min(1, x / END)));
+    V.pad(0, [45, 52, 57], T, .7, .02); every(b / 2, (t, i) => { if (hashy(i) > .3) add(t + .06 * hashy(i + 9), .25, (x) => sin(TAU * hz(m[(i * 5) % 12]) * (x + x * x * .9)) * exp(-x * 17), .2, hashy(i + 3) - .5); }); every(b * 2, (t, i) => V.bass(t, [33, 33, 29, 31][i % 4], b * 1.6, .6)); },
+  hum() { const b = 60 / 124; add(0, T, (x) => (sin(TAU * 50 * x) + .6 * sin(TAU * 100 * x) + .3 * sin(TAU * 150 * x)) * (.1 + .12 * Math.min(1, x / END)));
+    every(b, (t, i) => { V.kick(t, .8); V.hat(t + b / 2, .9, 45); if (t > END * .4 && i % 2) V.clap(t, .7); }); every(b / 4, (t, i) => { if ([1, 0, 0, 1, 0, 0, 1, 0][i % 8]) V.sq(t, [43, 43, 46, 41][Math.floor(i / 16) % 4], .07, .9, .25); }); },
+  chiptune() { const b = 60 / 146, ch = [[57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67], [52, 56, 59, 64]], pat = [0, 2, 1, 3, 2, 3, 1, 2];
+    every(b / 2, (t, i) => { const c = ch[Math.floor(i / 8) % 4]; V.sq(t, c[pat[i % 8]] + 12, b * .38, .75, .25); V.sq(t, c[0] - 24 + (i % 2 ? 12 : 0), b * .35, .8); }); every(b, (t, i) => add(t, i % 2 ? .08 : .04, (x) => (Math.floor(rnd() * 2) + .5) * exp(-x * 40), .12)); },
+  campfire() { const b = 60 / 72, ch = [[45, 52, 57, 60, 64, 60], [41, 48, 53, 57, 60, 57], [48, 55, 60, 64, 67, 64], [43, 50, 55, 59, 62, 59]]; V.crackle(16, .8);
+    every(b / 2, (t, i) => V.pluck(t, ch[Math.floor(i / 6) % 4][i % 6], 1.1, 3.5)); every(b * 3, (t, i) => V.pad(t, ch[i % 4].slice(1, 3), b * 3.3, .4 + .8 * Math.min(1, t / END), .02)); },
+  oompah() { const b = 60 / 116; every(b, (t, i) => { if (i % 2) [60, 64, 67].forEach((n) => V.organ(t, n + [0, 0, 5, 7][Math.floor(i / 4) % 4] * (n > 0), .16, .8)); else V.brass(t, [36, 31, 36, 31, 41, 36, 43, 38][Math.floor(i / 2) % 8], .22, 1.3); });
+    const m = [72, 76, 79, 76, 77, 76, 74, 71, 72, 76, 79, 84, 83, 79, 77, 74]; every(b / 2, (t, i) => { if (i % 8 !== 7) V.marimba(t, m[i % 16], .55); }); },
+  minimal() { const b = 60 / 132, m = [60, 67, 72, 63, 70, 75, 67, 74]; every(b / 4, (t, i) => { const lv = Math.min(4, Math.floor(t / END * 5)), k = [16, 8, 4, 2, 1][lv]; if (i % k === 0) V.organ(t, m[(i / k * 3) % 8] + 12 * (i / k % 3 === 2), .11, .85); }); V.pad(0, [36, 48, 55], T, .8, .02); every(b * 2, (t) => { if (t > END * .4) V.kick(t, .55); }); },
+  pizzicato() { const b = 60 / 108, m = [55, 59, 62, 59, 64, 62, 59, 57, 54, 57, 62, 57, 60, 59, 57, 54]; every(b, (t, i) => { V.pluck(t, [43, 38, 43, 38, 45, 40, 38, 42][i % 8], 1, 11); V.pluck(t, m[(2 * i) % 16] + 12, .8, 15); if (i % 4 !== 3) V.pluck(t + b * .66, m[(2 * i + 1) % 16] + 12, .65, 17); if (i % 2) V.shaker(t, 1.2); }); },
+  taiko() { const b = 60 / 92; V.crackle(24, 1); let a = lp(.03); add(0, T, (x) => a(rnd()) * (.12 + .5 * Math.min(1, (x / END) ** 2))); every(b, (t, i) => { const g = .5 + .5 * Math.min(1, t / END); V.taiko(t, i % 4 ? .5 * g : g); if (t > END * .3 && i % 2) V.taiko(t + b / 2, .5 * g, 88); if (t > END * .6) [.25, .75].forEach((q) => V.taiko(t + q * b, .35 * g, 120)); }); every(b * 8, (t, i) => V.pad(t, [[36, 43], [34, 41]][i % 2], b * 8.4, 1, .03)); },
+  industrial() { const b = 60 / 100; every(b, (t, i) => { V.taiko(t, i % 2 ? .5 : 1, 48); if (i % 4 === 2) FX.clang(t, .35); if (i % 2) V.snare(t, 1); V.hat(t + b / 2, 1, 80); }); every(b / 2, (t, i) => { if ([1, 1, 0, 1, 0, 1, 1, 0][i % 8]) V.bass(t, [28, 28, 28, 31, 28, 28, 27, 27][Math.floor(i / 4) % 8], b * .4, 1); }); },
+  bossa() { const b = 60 / 128, ch = [[62, 65, 69, 72], [59, 65, 67, 71], [60, 64, 67, 71], [57, 61, 64, 67]], r = [38, 43, 36, 33]; every(b / 2, (t, i) => { V.shaker(t, i % 2 ? .7 : 1.2); const c = Math.floor(i / 8) % 4; if ([1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0][i % 16]) ch[c].forEach((n) => V.pluck(t, n, .42, 6)); if (i % 4 === 0) V.bass(t, r[c], b * 1.3, .7); if (i % 4 === 3) V.bass(t, r[c] + 7, b * .4, .6); }); every(b * 3, (t, i) => V.marimba(t + b / 2, [81, 77, 76, 74, 79, 72][i % 6], .55)); },
+  sonar() { V.pad(0, [31, 38], T, 1, .015); every(2.4, (t) => { add(t, 2.2, (x) => sin(TAU * 1180 * x) * exp(-x * 2.4), .16); add(t + .35, 1.6, (x) => sin(TAU * 1180 * x) * exp(-x * 3), .05, .6); }); every(.6, (t, i) => { V.kick(t, i % 4 ? .3 : .65); if (i % 2) V.hat(t, .8, 30); }); every(.3, (t, i) => V.sq(t, [43, 43, 46, 43, 50, 43, 46, 41][i % 8], .06, .4, .12)); },
+  walkjazz() { const b = 60 / 134, w = [41, 45, 48, 50, 51, 50, 48, 45, 46, 50, 53, 55, 41, 45, 43, 40]; every(b, (t, i) => { V.pluck(t, w[i % 16] - 5, 1.9, 4); V.ride(t); if (i % 2) { V.ride(t + b * .66, .7); add(t, .1, (x) => rnd() * exp(-x * 30), .07, -.3); } }); every(b * 4, (t, i) => [[64, 67, 72], [63, 69, 72], [62, 68, 72], [64, 70, 74]][i % 4].forEach((n) => { V.pluck(t + b * .66, n - 5, .7, 8); V.pluck(t + b * 2.66, n - 5, .5, 10); })); },
+  bigband() { const b = 60 / 152; every(b, (t, i) => { V.kick(t, .6); if (i % 2) V.snare(t, 1); V.ride(t, .8); if (i % 2) V.ride(t + b * .66, .6); V.pluck(t, [40, 43, 45, 46, 47, 46, 45, 43][i % 8], 1.5, 5); }); every(b * 8, (t, i) => [[0, .18], [1.66, .15], [3, .3], [5.66, .15], [6, .35]].forEach(([q, d]) => [64, 67, 70, 74].forEach((n) => V.brass(t + q * b, n + [0, 5][i % 2], d, .55)))); },
 };
+const hashy = (i) => { const v = Math.sin(i * 127.1 + 3) * 43758.5453; return v - Math.floor(v); };
 const FX = {
   hit: (t) => { add(t, .7, (x) => .7 * sin(TAU * 58 * x) * exp(-x * 6) + .2 * rnd() * exp(-x * 30), .9); },
   whoosh: (t, g = 1) => { const f = lp(.1); add(t - .4, .6, (x) => { const p = x / .6; return f(rnd(), .04 + .4 * sin(Math.PI * p)) * sin(Math.PI * p) ** 2; }, .8 * g); },
@@ -52,6 +78,17 @@ const FX = {
   engine: (t, d, g = 1) => { const f = lp(.06); add(t, d, (x) => f(((x * 62) % 1) + ((x * 93) % 1) - 1) * Math.min(1, x * 2) * Math.min(1, (d - x) * 4), .5 * g); },
   thunder: (t, near = 0) => { const f = lp(.03 + .25 * near), g = lp(.01); add(t, 5, (x) => { const n = rnd(); return (f(n) * exp(-x * 3) * (.6 + 1.6 * near) + g(n) * 3 * exp(-x * .8) * (.6 + .4 * sin(x * 9 + 2 * sin(x * 3)))) * Math.min(1, x * (8 + 200 * near)); }, .9); },
   creak: (t, g = 1) => add(t, .7, (x) => { const p = x / .7; return (((x * (90 + 60 * p + 12 * sin(x * 40))) % 1) - .5) * sin(Math.PI * p) * (.5 + .5 * sin(TAU * 31 * x)); }, .3 * g),
+  drip: (t, n = 80) => add(t, .22, (x) => sin(TAU * hz(n) * (x + x * x * 2)) * exp(-x * 22), .3),
+  splash: (t) => { const f = lp(.35); add(t, 1.6, (x) => f(rnd(), .1 + .4 * exp(-x * 3)) * exp(-x * 2.6) * Math.min(1, x * 40), 1); add(t, .6, (x) => sin(TAU * 48 * x) * exp(-x * 7), .6); },
+  click: (t, g = 1) => { add(t, .05, (x) => rnd() * exp(-x * 160) + sin(TAU * 2100 * x) * exp(-x * 120), .5 * g); add(t + .012, .12, (x) => sin(TAU * 180 * x) * exp(-x * 40), .5 * g); },
+  zap: (t, d = .5, g = 1) => add(t, d, (x) => Math.sign(sin(TAU * 100 * x)) * rnd() * (.4 + .6 * Math.abs(sin(x * 71))), .2 * g),
+  coin: (t) => { V.sq(t, 83, .08, 1.6); V.sq(t + .08, 88, .28, 1.6); },
+  lose: (t) => [67, 63, 58, 51].forEach((n, i) => V.sq(t + i * .13, n, .13, 1.8)),
+  reverse: (t, d) => { for (let q = 0; q < d; q += .7) add(t + q, .34, (x) => Math.sign(sin(TAU * 1020 * x)) * Math.min(1, x * 200) * Math.min(1, (.34 - x) * 200), .07); },
+  slide: (t, d = .7) => { const f = lp(.25); add(t, d, (x) => f(rnd()) * (.5 + .5 * sin(TAU * 34 * x)) * Math.min(1, x * 12), .6); },
+  alarm: (t, d) => add(t, d, (x) => sin(TAU * (x % .5 < .25 ? 880 : 660) * x), .11),
+  step: (t, g = 1) => add(t, .09, (x) => sin(TAU * 85 * x) * exp(-x * 40) + rnd() * .2 * exp(-x * 80), .4 * g),
+  stab: (t, n = 57) => [0, 4, 7, 10].forEach((q) => V.brass(t, n + q, .45, .9)),
 };
 BEDS[cfg.bed]();
 if (cfg.wind) {  // wind noise that follows the wind speed on screen

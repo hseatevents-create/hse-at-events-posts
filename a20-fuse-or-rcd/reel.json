@@ -1,0 +1,12 @@
+{
+  "title": "Fuse or RCD animation: which one saves you",
+  "pillar": "Electrical safety",
+  "caption": "A damaged cable on a wet field. You pick it up. Which one saves you, the fuse or the RCD?\n\nIn this example about 0.23 amps goes through you. That is enough to stop a heart.\n\nA 13 amp fuse needs more than 13 amps before it blows. It is there to protect the cable, so it just waits.\n\nA 30 mA RCD notices that some current is leaking to earth and cuts the power within 0.04 seconds. You still get a shock, but a very short one.\n\nWhat to do on site:\n1. Put a 30 mA RCD on every outdoor supply and every socket for hand-held equipment.\n2. Press the test button before use. If it does not trip, do not use it.\n3. If it keeps tripping, find the fault. Never bypass it.\n4. Look over cables every day. Cut or taped cables go out of use.\n5. Someone is getting a shock? Do not touch them. Switch off the power first, then call for help.\n\nHow it works: 230 volts and about 1,000 ohms for the body. Real values change with wet skin, shoes and ground. An RCD does not help if you touch live and neutral at the same time, so it is a back-up. Good cables and connectors come first. In the US the same job is done by a GFCI.\n\nFollow for a new safety video every day.",
+  "hashtags": [
+    "#eventsafety",
+    "#electricalsafety",
+    "#rcd",
+    "#eventcrew",
+    "#eventprofs"
+  ]
+}
