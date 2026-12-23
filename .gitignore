@@ -3,3 +3,4 @@ README.md
 AUTOMATION_GUIDE.md
 INSTAGRAM_SETUP.md
 .DS_Store
+__pycache__/
