@@ -87,6 +87,14 @@
     "published_id": null
   },
   {
+    "post": "a01-gazebo-wind",
+    "type": "reel",
+    "date": "2026-12-25",
+    "at": "14:00",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "sim06-voice-alarm",
     "type": "reel",
     "date": "2026-12-26",
@@ -94,8 +102,24 @@
     "published_id": null
   },
   {
+    "post": "a02-dropped-spanner",
+    "type": "reel",
+    "date": "2026-12-27",
+    "at": "14:00",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "03-warning-signs",
     "date": "2026-12-28",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "a03-flash-to-bang",
+    "type": "reel",
+    "date": "2026-12-28",
+    "at": "14:00",
     "approved": true,
     "published_id": null
   },
@@ -107,8 +131,24 @@
     "published_id": null
   },
   {
+    "post": "a05-sling-angle",
+    "type": "reel",
+    "date": "2026-12-29",
+    "at": "14:00",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "11-case-indiana-stage-2011",
     "date": "2026-12-30",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "a06-crowd-density-3d",
+    "type": "reel",
+    "date": "2026-12-30",
+    "at": "14:00",
     "approved": true,
     "published_id": null
   },
@@ -126,9 +166,25 @@
     "published_id": null
   },
   {
+    "post": "a04-stopping-distance",
+    "type": "reel",
+    "date": "2027-01-01",
+    "at": "14:00",
+    "approved": true,
+    "published_id": null
+  },
+  {
     "post": "sim04-merging-routes",
     "type": "reel",
     "date": "2027-01-02",
+    "approved": true,
+    "published_id": null
+  },
+  {
+    "post": "a07-noise-time",
+    "type": "reel",
+    "date": "2027-01-03",
+    "at": "14:00",
     "approved": true,
     "published_id": null
   },

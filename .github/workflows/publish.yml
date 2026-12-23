@@ -1,21 +1,25 @@
 # Posts the next approved post from _tools/queue.json to Instagram.
-# Free: GitHub Actions on a public repo. Checks daily at 12:00 UTC, or on demand.
+# Free: GitHub Actions on a public repo. Checks daily at 12:00 and 14:00 UTC, or on demand.
 name: Publish to Instagram
 
 on:
   schedule:
     - cron: "0 12 * * *"  # 12:00 UTC daily = 12:00 UK in winter; only posts whose queue date has come are published
-    - cron: "0 10 21 12 *"  # one-off: Mon 21 Dec 10:00 UTC (= UK), timed posts only (sim01-exit-choice); delete afterwards
+    - cron: "0 14 * * *"  # 14:00 UTC daily: timed posts only (queue items with "at"), the animated Reels
   workflow_dispatch:
 
 permissions:
   contents: write  # to save published ids back into queue.json
+
+concurrency: publish  # a late 12:00 run and the 14:00 run must not post the same item twice
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # latest queue, not the one from when the run was scheduled
       - name: Check posts
         run: python3 _tools/render.py --check
       - name: Publish next due post
@@ -23,7 +27,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
-        run: python3 _tools/publish.py ${{ github.event.schedule == '0 10 21 12 *' && '--timed-only' || '' }}
+        run: python3 _tools/publish.py ${{ github.event.schedule == '0 14 * * *' && '--timed-only' || '' }}
       - name: Save queue
         if: always()  # also saves a Reel marked failed, so it doesn't block the queue
         run: |

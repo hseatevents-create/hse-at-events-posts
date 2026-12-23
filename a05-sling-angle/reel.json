@@ -1,0 +1,12 @@
+{
+  "title": "Chalkboard animation: sling angle",
+  "pillar": "Lifting and rigging",
+  "caption": "The load is 1,000 kg from start to finish. Watch what happens in the slings.\n\nAngle between the legs 60°: 577 kg in each leg.\n90°: 707 kg in each leg.\n120°: 1,000 kg in each leg. Every sling now carries the full load.\n150°: 1,932 kg in each leg. Almost double the load.\n\nTwo slings do not always mean half the weight each. The flatter they go, the harder they pull against each other.\n\nWhat to do on site:\n1. Keep the angle between the legs small. 60° or less is a good target.\n2. Never go past 120°.\n3. If the angle is too wide, use longer slings or a spreader beam.\n4. Read the tag. Many slings are rated for smaller angles than 120°.\n5. Have the lift planned by a competent person.\n\nHow it works: load in each leg = weight ÷ (2 x cosine of half the angle). This is for two equal legs with the load in the middle. Some charts measure the angle from the horizontal instead, so check which one yours uses.\n\nFollow for a new safety video every day.",
+  "hashtags": [
+    "#rigging",
+    "#liftingoperations",
+    "#eventsafety",
+    "#stagerigging",
+    "#healthandsafety"
+  ]
+}

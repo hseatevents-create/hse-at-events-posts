@@ -10,8 +10,8 @@ Env vars:
   IG_USER_ID       optional; if empty, the first account from me/assigned_instagram_accounts
   BASE_URL         public URL of this folder, e.g. https://raw.githubusercontent.com/<you>/<repo>/main
 
-A queue item with "at": "HH:MM" (UTC) is a one-off timed post, outside the daily routine: the
-workflow's extra run at that time publishes it with --timed-only. If that run is missed, the next
+A queue item with "at": "14:00" (UTC) goes out in the workflow's second daily run, which uses
+--timed-only. Any other time needs its own cron line in publish.yml. If that run is missed, the next
 daily run posts it first.
 
 Usage:

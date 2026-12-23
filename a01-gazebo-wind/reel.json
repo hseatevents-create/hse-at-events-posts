@@ -1,0 +1,12 @@
+{
+  "title": "Wind animation: a gazebo with no weights",
+  "pillar": "Weather",
+  "caption": "A 3 x 3 m gazebo, 30 kg, with one side wall and no weights. Watch what the wind does to it.\n\nAt 10 m/s (36 km/h) the wind pushes on that wall with the same force as 37 kg. A little under 11 m/s it is enough to tip the gazebo over its downwind legs. At 20 m/s (72 km/h) the push is 150 kg.\n\nThe wind only doubled, but the push went up four times. Wind force rises with the square of wind speed, which is why a site can feel fine and then go wrong in one gust.\n\nWhat to do on site:\n1. Put weights on every leg, following the supplier's instructions. Peg and rope it too where the ground allows.\n2. When the wind picks up, take the side walls off first.\n3. Measure the wind with an anemometer and agree the speed at which you take it down before you open.\n4. Never try to hold a gazebo down by hand.\n\nHow it works: push = 0.613 x wind speed squared x wall area. We left out lift under the roof, so a real gazebo can go sooner. This is an illustration, not a ballast calculation.\n\nFollow for a new safety video every day.",
+  "hashtags": [
+    "#eventsafety",
+    "#windsafety",
+    "#gazebo",
+    "#eventprofs",
+    "#healthandsafety"
+  ]
+}
