@@ -5,7 +5,7 @@
 | Claim | Confirmation 1 | Confirmation 2 | Confirmation 3 |
 |---|---|---|---|
 | t² design fire: about 1,055 kW after 600, 300, 150 or 75 s (slow, medium, fast, ultra-fast) | NIST, FAST / CFAST user guides | USFA / FEMA manual (0.0469 kW/s² for fast) |  |
-| Flame height L = 0.235 Q^0.4 - 1.02 D | DGA Consulting flame height calculator (NFPA 92) | Heskestad's correlation as used in NIST guides |  |
+| Flame height L = 0.235 Q^0.4 - 1.02 D | DGA Consulting flame height calculator (NFPA 92) | No second source read; used only for the drawn flame height |  |
 | Alarm and evacuation first; extinguisher only for a small fire with a clear exit | See 15-fire-extinguisher-pass/sources.md |  |  |
 
 ## Numbers (computed in `_tools/anim/topics.py`)

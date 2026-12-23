@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 unit out for every 4 up, about 75 degrees | HSE, types of ladder | Ladder Association LA455 | OSHA portable ladder QuickCard (a quarter of the working length) |
 | Firm level ground, secured, three points of contact, check before use | HSE, safe use of ladders and stepladders | OSHA portable ladder QuickCard | Ladder Association LA455 |
-| Sideways push at the foot = weight x position / tan(angle) | Moment balance about the foot (computed and asserted in topics.py) | Standard ladder statics problem in physics textbooks |  |
+| Sideways push at the foot = weight x position / tan(angle) | Moment balance about the foot (computed and asserted in topics.py) | Own calculation: the standard smooth-wall ladder problem, no published figure for this example |  |
 
 ## Numbers (computed in `_tools/anim/topics.py`)
 - 80 x 0.75 / tan 75° = 16 kg. 80 x 0.75 / tan 56° = 40 kg.
