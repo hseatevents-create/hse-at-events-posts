@@ -433,17 +433,17 @@ def trench_film():
     assert slab * 1500 > 2800
     o = "#FFB26B"
     return film(
-        "trench", 470, [["This wall of soil"], ["weighs more than"], ["a car", o]],
+        "trench", 470, [["This wall of soil"], ["outweighs a car", o]],
         [[2.8, 5.0, "And it can fall with no warning."], [5.1, 8.3, "A buried worker can suffocate before help arrives."], [8.5, 11.2, "Just 1 cubic metre of soil: about 1.5 tonnes."],
          [11.4, 13.3, "Same soil. Now with a trench box."], [13.4, 15.6, "The box holds the wall back.", "#8CF0B0"]],
         {"size": 128, "cap": 60, "stroke": .16, "w": 700}, {"bg": "rgba(20,12,6,.88)", "accent": o, "font": '"Rockwell", "Georgia"', "ok": "#8CF0B0"},
         [], "heartbeat",
         ([[2.7, "creak", 1], [3.2, "crumble", 3.2], [3.9, "thunder", .2], [4.3, "hit"], [8.37, "whoosh", .7]] + [[8.5 + .12 * i, "beep", 60 + i, .35] for i in range(10)] + [[11.23, "whoosh", .7], [12.5, "crumble", 1.6], [12.9, "clang", .8]], ["hit"]),
-        {"rows": [("1 CUBIC METRE OF SOIL", "about 1.5 t", ""), ("TIME TO RUN", "none", "")],
+        {"rows": [("1 CUBIC METRE OF SOIL", "about 1.5 t", "sm"), ("TIME TO RUN", "almost none", "sm")],
          "text": "Never go into a trench without a box, a support or a safe slope. Not even for a minute.",
          "small": "Soil weight: HSE says 1 m³ can weigh more than 1.5 tonnes. Wet soil weighs more. The loose side here is about 1.9 m³. A computer simulation with a test dummy. "
                   "Shallow trenches are risky too. A competent person must choose the support and inspect it before every shift."},
-        shake=[[4.3, 16], [12.9, 6]])
+        shake=[[4.3, 16], [12.9, 6]], hookY=300)
 
 
 def sparkler_film():
