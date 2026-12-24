@@ -1,5 +1,6 @@
 """One function per animated Reel. The numbers on screen are computed here and asserted, not typed in."""
-import math
+import json, math, tempfile
+from pathlib import Path
 
 AMBER, GREEN, RED, MUTED = "#FFB020", "#3DDC84", "#FF5A5F", "#9FB3C8"
 G = 9.81
@@ -382,9 +383,106 @@ def dry_tree():
     }
 
 
+
+def film(scene, n, hook, caps, look, theme, over, bed, fx, card, hook_end=2.65, meta=None, hold=0, **data):
+    """A Blender film (../film/<scene>.py, n frames at 30 fps, last one held for hold seconds) with the text layer of film.js."""
+    d = Path(tempfile.gettempdir()) / "film"
+    return {
+        "js": "film", "len": n / 30 + hold, "kick": "", "title": "", "theme": {"fg": "#fff", "muted": "rgba(255,255,255,.82)"} | theme, "captions": [],
+        "data": {"frames": (d / scene).as_uri(), "n": n, "hook": hook, "hookEnd": hook_end, "caps": caps, "look": look, "over": over, "meta": json.loads((d / f"{scene}.json").read_text()) if meta else None} | data,
+        "sound": {"bed": bed, "fx": fx[0], "card": fx[1]}, "card": card,
+    }
+
+
+def domino_film():
+    assert 1.5 ** 12 > 129 and 2.1e6 < 1.5 ** 36 < 2.3e6 and abs(8 * 1.5 ** 12 - 1038) < 1  # 13 pieces, each 1.5 times larger in every direction
+    at = lambda f: round((f - 1) / 30, 2)
+    run = [[at(98 + 13 * i), "knock", 86 - 4 * i, .45 + .06 * i] for i in range(12)]
+    red = "#E8281C"
+    return film(
+        "domino", 525, [["This 8 mm domino"], ["can knock over"], ["a 1 metre one", red]],
+        [[2.75, 5.3, "Each one is 1.5 times bigger than the last."], [5.4, 8.0, "Small knock. Bigger knock."], [8.2, 10.75, "The last one weighs 2 million times more."],
+         [10.95, 13.0, "Now take out just one."], [13.1, 15.7, "Accidents can build up the same way."], [15.9, 18.4, "Fix one cause. The big one never falls."]],
+        {"size": 118, "cap": 66, "box": "#fff", "boxFg": "#111", "r": 14, "hl": 1}, {"bg": "rgba(16,14,12,.86)", "accent": "#FF5A4D", "font": '"Futura Condensed ExtraBold", "Futura"'},
+        [], "ragtime", (run + [[at(254), "knock", 38, 1.3], [at(288), "crash"], [at(288), "hit"], [at(326), "whoosh", .8], [at(352), "pop", 62], [at(380), "bell", 84]] + [[at(402 + 11 * i), "knock", 86 - 4 * i, .45 + .06 * i] for i in range(7)] + [[16.6, "bell", 79]], ["knock", 60, 1.2]),
+        {"rows": [("FIRST DOMINO TO LAST", "8 mm to 1 m", "sm"), ("DOMINOES YOU MUST REMOVE", "one", "ok")],
+         "text": "A loose cable, a blocked exit, a skipped check. Fix one today.",
+         "small": "Simulated and shown in slow motion. Every piece is 1.5 times larger in height, width and thickness, the known limit is a little higher. Accidents as falling dominoes: H. W. Heinrich, 1931. "
+                  "It is a simple picture. Real accidents often have several causes at once."},
+        shake=[[at(288), 14]], hold=1)
+
+
+def cylinder_film():
+    assert 2000 / 32 > 60
+    y, w = "#FFD60A", "#fff"
+    return film(
+        "cylinder", 465, [["One knock turns"], ["this into a"], ["rocket", y]],
+        [[2.8, 5.6, "No chain. No cap. Over 2,000 psi inside."], [5.75, 7.6, "The valve snaps off."], [7.75, 9.4, "It can go through a block wall."], [9.5, 11.2, "60 times the pressure of a car tyre."],
+         [11.4, 13.3, "Same knock. Now chained, cap on."], [13.4, 15.45, "It stays where it is."]],
+        {"size": 168, "cap": 74, "box": y, "boxFg": "#111", "upper": True}, {"bg": "rgba(10,12,16,.87)", "accent": y, "font": '"DIN Condensed", "Impact"', "ok": "#3DDC84"},
+        [{"k": "flash", "a": 5.72}], "surf",
+        ([[1.2, "slide", 1.6], [3.3, "clang", .7], [3.35, "creak", 1], [5.72, "clang", 1.6], [5.75, "jet", 1.9], [6.2, "whoosh"], [7.65, "crash"], [7.65, "hit"], [7.9, "crash"], [8.6, "slide", 1.1], [11.27, "whoosh", .6], [11.5, "slide", 1.1], [12.65, "chain"], [12.65, "clang", .5]], ["clang", .5]),
+        {"rows": [("PRESSURE INSIDE A FULL CYLINDER", "over 2,000 psi", ""), ("ONE CHAIN AND ONE CAP", "stays put", "ok")],
+         "text": "Store it upright and chained. Cap on whenever it is not in use.",
+         "small": "2,000 psi is about 140 bar. A car tyre is about 32 psi. Drawn from published accident reports, in slow motion. How far a real cylinder goes depends on its pressure, its size and how the valve breaks."},
+        shake=[[5.72, 16], [7.65, 30]])
+
+
+def trench_film():
+    slab = .75 * 1.32 * 1.9                                      # m3 of loose side in the scene
+    assert slab * 1500 > 2800
+    o = "#FFB26B"
+    return film(
+        "trench", 470, [["This wall of soil"], ["weighs more than"], ["a car", o]],
+        [[2.8, 5.0, "And it can fall with no warning."], [5.1, 8.3, "A buried worker can suffocate before help arrives."], [8.5, 11.2, "Just 1 cubic metre of soil: about 1.5 tonnes."],
+         [11.4, 13.3, "Same soil. Now with a trench box."], [13.4, 15.6, "The box holds the wall back.", "#8CF0B0"]],
+        {"size": 128, "cap": 60, "stroke": .16, "w": 700}, {"bg": "rgba(20,12,6,.88)", "accent": o, "font": '"Rockwell", "Georgia"', "ok": "#8CF0B0"},
+        [], "heartbeat",
+        ([[2.7, "creak", 1], [3.2, "crumble", 3.2], [3.9, "thunder", .2], [4.3, "hit"], [8.37, "whoosh", .7]] + [[8.5 + .12 * i, "beep", 60 + i, .35] for i in range(10)] + [[11.23, "whoosh", .7], [12.5, "crumble", 1.6], [12.9, "clang", .8]], ["hit"]),
+        {"rows": [("1 CUBIC METRE OF SOIL", "about 1.5 t", ""), ("TIME TO RUN", "none", "")],
+         "text": "Never go into a trench without a box, a support or a safe slope. Not even for a minute.",
+         "small": "Soil weight: HSE says 1 m³ can weigh more than 1.5 tonnes. Wet soil weighs more. The loose side here is about 1.9 m³. A computer simulation with a test dummy. "
+                  "Shallow trenches are risky too. A competent person must choose the support and inspect it before every shift."},
+        shake=[[4.3, 16], [12.9, 6]])
+
+
+def sparkler_film():
+    g = "#FFC44D"
+    return film(
+        "sparkler", 470, [["This toy can"], ["melt gold", g]],
+        [[2.8, 4.7, "It can burn at about 1,100 °C."], [4.8, 6.7, "Gold melts at 1,064 °C."], [6.95, 8.7, "It goes out. Safe now?"], [8.9, 11.35, "No. It can still burn you badly.", "#FF9B6B"],
+         [11.6, 13.4, "Put it straight into a bucket of water."], [13.5, 15.6, "Hot end down. Leave it there.", "#8FE3FF"]],
+        {"size": 158, "cap": 62, "w": 900}, {"bg": "rgba(6,8,20,.86)", "accent": g, "font": '"Avenir Next"', "ok": "#8FE3FF"},
+        [{"k": "sparks", "out": 6.8}, {"k": "heat", "a": 8.75, "c": 11.45}, {"k": "tag", "a": 9.0, "c": 11.4, "big": "HEAT VIEW", "label": "illustration", "x": 540, "y": 330, "size": 56, "col": "#fff"}], "trap",
+        ([[0, "sizzle", 6.9], [6.8, "pop", 50], [8.75, "whoosh", .7], [8.9, "beep", 64], [9.15, "beep", 64], [11.47, "whoosh", .6], [12.05, "quench"]], ["bell", 76]),
+        {"rows": [("A LIT SPARKLER", "1,100 °C", ""), ("AFTER IT GOES OUT", "bucket of water", "ok sm")],
+         "text": "One at a time, gloves on, arm's length. Never for under 5s, never in a crowd.",
+         "small": "1,100 °C is the common published figure (2,000 °F). Others run from 1,000 to 2,000 °C, and some tests measured less. The sparks are cooler to touch than the wire because each one is tiny. Heat view is drawn, not recorded."},
+        meta=True)
+
+
+def cork_film():
+    assert abs(1.1 / (50 * .44704) - .049) < .001 and 90 / 30 == 3
+    p = "#FFE27A"
+    return film(
+        "cork", 455, [["This can hit your eye"], ["before you"], ["blink", p]],
+        [[2.7, 4.1, "Up to 50 mph."], [4.25, 6.7, "Fast enough to shatter glass."], [6.95, 9.55, "3 times the pressure of a car tyre."],
+         [9.75, 11.3, "Chill it. Tilt it 45° away from people."], [11.4, 13.0, "Towel on. Twist the bottle, not the cork."], [13.15, 15.1, "A quiet pop. Nobody gets hurt."]],
+        {"size": 132, "cap": 62, "w": 700, "box": "rgba(0,38,44,.82)", "boxFg": "#fff", "r": 40}, {"bg": "rgba(0,34,40,.88)", "accent": p, "font": '"Bodoni 72", "Didot"', "ok": "#9BF0D0"},
+        [{"k": "count", "a": 2.62, "b": 4.1, "c": 6.7, "v0": 0, "v1": .05, "dec": 3, "unit": " s", "x": 540, "y": 400, "size": 150, "col": p, "label": "1.1 metres, 30 times slower"}, {"k": "flash", "a": 4.12},
+         {"k": "tag", "a": 7.1, "c": 9.6, "big": "30 psi", "label": "car tyre", "x": 370, "y": 520}, {"k": "tag", "a": 7.9, "c": 9.6, "big": "90 psi", "label": "bottle, up to", "x": 800, "y": 760}], "waltz",
+        ([[0, "cork"], [2.6, "whoosh", .7], [4.1, "glass"], [4.1, "hit"], [6.8, "whoosh", .5], [7.1, "pop", 62], [7.9, "pop", 74], [9.6, "whoosh", .5], [11.4, "creak", .5], [13.05, "pop", 48, 1.6]], ["glassting"]),
+        {"rows": [("TIME TO REACH YOUR EYE", "0.05 s", ""), ("UNDER A TOWEL", "quiet pop", "ok")],
+         "text": "Chill it well, never shake it, and point it away from every face.",
+         "small": "Up to 50 mph and under 0.05 s: BMJ. Up to 90 psi: American Academy of Ophthalmology, whose newer page gives 34 mph. Drawn 30 times slower than life. "
+                  "Cork hit an eye? Do not rub or press it. Get emergency eye care."},
+        shake=[[4.12, 20]])
+
+
 TOPICS = {"a01-gazebo-wind": gazebo_wind, "a02-dropped-spanner": drop, "a03-flash-to-bang": lightning, "a04-stopping-distance": stopping,
           "a05-sling-angle": sling, "a06-crowd-density-3d": density, "a07-noise-time": noise,
           "a08-rain-on-roof": rain, "a09-coiled-cable": cable, "a10-forklift-tip": forklift, "a11-bbq-in-tent": bbqco, "a12-entry-lanes": queue,
           "a13-food-left-out": bacteria, "a14-ladder-angle": ladder, "a15-fire-growth": fire, "a16-push-on-rail": push, "a17-hot-car": car,
           "a18-reversing-blind-spot": radar, "a19-lift-close": lift, "a20-fuse-or-rcd": rcd,
-          "a21-dry-christmas-tree": dry_tree}
+          "a21-dry-christmas-tree": dry_tree,
+          "v01-domino-chain": domino_film, "v02-gas-cylinder-rocket": cylinder_film, "v03-trench-collapse": trench_film, "v04-sparkler-heat": sparkler_film, "v05-champagne-cork": cork_film}

@@ -1,6 +1,7 @@
 """Animated physics Reels (a01 onwards): same header, captions and result card as the crowd simulations, with a drawn scene.
 
-Each topic in topics.py gives its look (theme), captions, card, numbers and sound (sound.mjs); <js>.js draws the scene: draw(t) and readout(t).
+Each topic in topics.py gives its look (theme), captions, card, numbers and sound (sound.mjs); <js>.js draws the scene: draw(t) and readout(t),
+and optionally prep(t), awaited first (film.js loads the Blender frame there).
 
 Usage: python3 _tools/anim/anim.py a01-gazebo-wind            (writes <folder>/reel.mp4)
        python3 _tools/anim/anim.py --still 1,6.5 a01-gazebo-wind (comma-separated times, one contact sheet in $TMPDIR, no video)
@@ -58,7 +59,8 @@ const human = (x, y, h, c, {{ lean = 0, walk = 0, hands = [[.1, .3], [-.1, .3]],
 {(HERE / (tp["js"] + ".js")).read_text()}
 function seek(t) {{
   document.getAnimations().forEach((a) => {{ a.pause(); a.currentTime = t * 1000; }});
-  const s = Math.min(t, END); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = BG; ctx.fillRect(0, 0, 1080, 1920); draw(s); clk.textContent = readout(s);
+  const s = Math.min(t, END), go = () => {{ ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = BG; ctx.fillRect(0, 0, 1080, 1920); draw(s); clk.textContent = readout(s); }};
+  return typeof prep === "function" ? prep(s).then(go) : go();
 }}
 seek(0);
 </script></body></html>"""
@@ -76,7 +78,8 @@ def make(name, still=None):
             (tmp / "p.html").write_text(doc.replace("seek(0);", f"const _seek = seek; seek = (i) => _seek({still}[Math.round(i)]);"))
             subprocess.run(["node", str(HERE.parent / "capture.mjs"), str(tmp / "p.html"), str(frames), "1", str(len(still))], check=True)
             out = Path(tempfile.gettempdir()) / f"{name}.jpg"
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(frames / "%05d.jpg"), "-vf", f"crop=1080:1300:0:230,scale=486:-1,tile={len(still)}x1", "-frames:v", "1", str(out)], check=True)
+            crop = "crop=1080:1300:0:230," if tp["js"] != "film" else ""
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(frames / "%05d.jpg"), "-vf", f"{crop}scale=486:-1,tile={len(still)}x1", "-frames:v", "1", str(out)], check=True)
             print(out)
             return
         (tmp / "p.html").write_text(doc)

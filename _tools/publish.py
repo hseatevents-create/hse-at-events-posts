@@ -11,7 +11,7 @@ Env vars:
   BASE_URL         public URL of this folder, e.g. https://raw.githubusercontent.com/<you>/<repo>/main
 
 A queue item with "at": "14:00" (UTC) goes out in the workflow's second daily run, which uses
---timed-only. Any other time needs its own cron line in publish.yml. If that run is missed, the next
+--timed-only. Any other time needs its own cron line in publish.yml (the evening Reels have theirs). If that run is missed, the next
 daily run posts it first.
 
 Usage:

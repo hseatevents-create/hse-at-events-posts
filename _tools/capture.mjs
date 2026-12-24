@@ -1,6 +1,6 @@
 // Render an animated HTML page to numbered JPEG frames with headless Chrome.
 // Uses the DevTools protocol over Node's built-in WebSocket: no npm packages.
-// Usage: node capture.mjs page.html outDir fps seconds   (page must define seek(t))
+// Usage: node capture.mjs page.html outDir fps seconds   (page must define seek(t); it may return a promise)
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -49,7 +49,7 @@ try {
 
   const n = Math.round(Number(seconds) * Number(fps));
   for (let f = 0; f < n; f++) {
-    check(await send("Runtime.evaluate", { expression: `seek(${f / Number(fps)})` }));
+    check(await send("Runtime.evaluate", { expression: `seek(${f / Number(fps)})`, awaitPromise: true }));
     const { data } = await send("Page.captureScreenshot", { format: "jpeg", quality: 92 });
     writeFileSync(join(outDir, `${String(f).padStart(5, "0")}.jpg`), Buffer.from(data, "base64"));
   }

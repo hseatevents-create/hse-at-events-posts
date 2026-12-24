@@ -1,11 +1,23 @@
 # Posts the next approved post from _tools/queue.json to Instagram.
-# Free: GitHub Actions on a public repo. Checks daily at 12:00 and 14:00 UTC, or on demand.
+# Free: GitHub Actions on a public repo. Checks daily at 12:00 and 14:00 UTC, on the evenings listed below, or on demand.
 name: Publish to Instagram
 
 on:
   schedule:
     - cron: "0 12 * * *"  # 12:00 UTC daily = 12:00 UK in winter; only posts whose queue date has come are published
     - cron: "0 14 * * *"  # 14:00 UTC daily: timed posts only (queue items with "at"), the animated Reels
+    # Evening Reels v01 to v05 (24 to 28 Dec 2026): timed posts only. GitHub usually starts 30 to 50 min late, so these are early on purpose.
+    # The second line of each pair is a spare in case GitHub drops the first; it does nothing if the Reel is already out.
+    - cron: "37 18 24 12 *"
+    - cron: "47 19 24 12 *"
+    - cron: "49 19 25 12 *"
+    - cron: "56 20 25 12 *"
+    - cron: "18 20 26 12 *"
+    - cron: "23 21 26 12 *"
+    - cron: "11 18 27 12 *"
+    - cron: "21 19 27 12 *"
+    - cron: "24 19 28 12 *"
+    - cron: "33 20 28 12 *"
   workflow_dispatch:
 
 permissions:
@@ -27,7 +39,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
-        run: python3 _tools/publish.py ${{ github.event.schedule == '0 14 * * *' && '--timed-only' || '' }}
+        run: python3 _tools/publish.py ${{ github.event.schedule && github.event.schedule != '0 12 * * *' && '--timed-only' || '' }}
       - name: Save queue
         if: always()  # also saves a Reel marked failed, so it doesn't block the queue
         run: |
