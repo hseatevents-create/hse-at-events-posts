@@ -271,7 +271,7 @@ def project(cam, pts):
     return [[round(q.x * 1080, 1), round((1 - q.y) * 1920, 1)] for q in (w(S, cam, Vector(p)) for p in pts)]
 
 
-def render(name, total):
+def render(name, total, cuts=()):  # cuts: first frame of each new shot
     out = Path(tempfile.gettempdir()) / "film" / name; out.mkdir(parents=True, exist_ok=True)
     still = [int(x) for x in ARGS[ARGS.index("--still") + 1].split(",")] if "--still" in ARGS else None
     S.frame_start, S.frame_end = 1, total
@@ -279,4 +279,6 @@ def render(name, total):
         p = out / (f"s{f:05d}.jpg" if still else f"{f:05d}.jpg")
         if p.exists() and not still: continue
         S.frame_set(f); S.render.filepath = str(p.with_suffix(".tmp.jpg")); bpy.ops.render.render(write_still=True); os.replace(p.with_suffix(".tmp.jpg"), p)
+    for c in () if still else cuts:  # motion blur smears both frames at a camera jump: use their clean neighbours
+        for bad, good in ((c - 1, c - 2), (c, c + 1)): (out / f"{bad:05d}.jpg").write_bytes((out / f"{good:05d}.jpg").read_bytes())
     print("DONE", name, len(still or range(total)))

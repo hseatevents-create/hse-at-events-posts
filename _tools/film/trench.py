@@ -138,4 +138,4 @@ for f in range(1, TOTAL + 1):
     else: k = ease(C3, TOTAL, f); cam_key(cam, f, (.12, -3.35 + .4 * k, -.68), (.1, 0, -.95), 3.2 - .4 * k)
 for i in range(34):
     b = GO + 40 + int(abs(rnd.gauss(0, 22))); p0 = Vector((rnd.uniform(-.4, .9), rnd.uniform(-.5, .3), rnd.uniform(-1.6, -.5))); v_ = Vector((rnd.gauss(-.001, .002), -.001, rnd.uniform(.001, .006))); puff(dust, cam, b, min(rnd.randint(50, 100), C2 - b), lambda a, p0=p0, v=v_: p0 + v * a, .1, rnd.uniform(.3, .6), .35, 8)
-render("trench", TOTAL)
+render("trench", TOTAL, (C2, C3))

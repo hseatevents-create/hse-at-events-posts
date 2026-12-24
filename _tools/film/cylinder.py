@@ -152,4 +152,4 @@ for f in range(SNAP + 1, CUT3 - 1):
 for i in range(70):
     b = W0 + int(abs(rnd.gauss(0, 14))); p0 = Vector((WX + .1, rnd.gauss(0, .22), HZ + rnd.gauss(0, .2))); v = Vector((rnd.uniform(.004, .045), rnd.gauss(0, .009), rnd.gauss(.002, .006))); life = min(rnd.randint(40, 100), CUT4 - b)
     puff(dust, cam, b, life, lambda a, p0=p0, v=v: p0 + v * a * (1 - .004 * a), .06, rnd.uniform(.3, .75), .42, 6)
-render("cylinder", TOTAL)
+render("cylinder", TOTAL, (158, CUT2, CUT3, CUT4))

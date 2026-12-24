@@ -458,7 +458,7 @@ def sparkler_film():
         {"rows": [("A LIT SPARKLER", "1,100 °C", ""), ("AFTER IT GOES OUT", "bucket of water", "ok sm")],
          "text": "One at a time, gloves on, arm's length. Never for under 5s, never in a crowd.",
          "small": "1,100 °C is the common published figure (2,000 °F). Others run from 1,000 to 2,000 °C, and some tests measured less. The sparks are cooler to touch than the wire because each one is tiny. Heat view is drawn, not recorded."},
-        meta=True)
+        meta=True, hookY=1060)
 
 
 def cork_film():

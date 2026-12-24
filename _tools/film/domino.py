@@ -83,4 +83,4 @@ for f in range(1, TOTAL + 1):
         else: shot(f, s, 1.9 - .75 * e, 3.6 - .85 * e, 1.7 - .75 * e, 1.0 - .75 * e, .55 - .05 * e)
     elif f < P0 - 6: k = ease(C0, P0, f); shot(f, OUT + .4, 1.7 + .3 * k, 4.2, 1.9, .3)
     else: k = ease(P0 - 6, P0 + 20, f); shot(f, lerp(OUT + .4, max(3.2, min(OUT + .4, sm(waveB, f) + 1.2)), k) if 0 else OUT + .4 - 2.6 * k * (1 - ease(P0 + 30, P0 + 100, f)) + 1.6 * ease(P0 + 95, TOTAL, f), 2.0, 4.2 - .2 * k, 1.9, .3 + .5 * ease(P0 + 95, TOTAL, f))
-render("domino", TOTAL)
+render("domino", TOTAL, (C0,))

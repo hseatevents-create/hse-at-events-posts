@@ -130,4 +130,4 @@ for f in range(-34, B1 - 3):  # carbon dioxide mist, drawn in the same slow moti
 for i in range(70):
     d = (ax * rnd.uniform(.3, 1.8) + Vector((rnd.gauss(0, .7), rnd.gauss(0, .7), 0))) * .0011; b0 = rnd.randint(-40, 30); q = rnd.uniform(.0006, .0021); o = lathe("dr", [(0, -q), (q * .7, -q * .7), (q, 0), (q * .7, q * .7), (0, q)], wet, seg=14); key(o, b0, val=lip + d * 3); key(o, B1, val=lip + d * (B1 - b0)); hide(o, max(1, b0), B1)
 for i in range(26): b0 = POP + rnd.randint(0, 24); p0 = base + qd @ Vector((rnd.gauss(0, .02), rnd.gauss(0, .02), .27)); v_ = axd * .0007 + Vector((rnd.gauss(0, .0006), -.0006, .0005)); puff(soft, cam, b0, 38, lambda a, p0=p0, v_=v_: p0 + v_ * a, .02, .05, .3, 8)
-render("cork", TOTAL)
+render("cork", TOTAL, (B1, B2, C1, D1))

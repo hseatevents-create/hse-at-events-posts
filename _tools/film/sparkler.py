@@ -81,4 +81,4 @@ for f in range(1, TOTAL + 1):
     if f < C2: meta.append(project(cam, [(0, 0, Z1 - (Z1 - LOW) * front(f)), (0, 0, Z1), (0, 0, LOW), (0, 0, Z0 + .005)]))
     else: q = rig.matrix_world; meta.append(project(cam, [q @ Vector((0, 0, 0)), q @ Vector((0, 0, M * dz)), O + Vector((-.035, -.02, .222)), O]))
 (Path(tempfile.gettempdir()) / "film" / "sparkler.json").write_text(json.dumps(meta))
-render("sparkler", TOTAL)
+render("sparkler", TOTAL, (C2,))
