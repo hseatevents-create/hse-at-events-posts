@@ -416,7 +416,7 @@ def cylinder_film():
     assert 2000 / 32 > 60
     y, w = "#FFD60A", "#fff"
     return film(
-        "cylinder", 465, [["One knock turns"], ["this into a"], ["rocket", y]],
+        "cylinder", 465, [["One knock turns this"], ["into a rocket", y]],
         [[2.8, 5.6, "No chain. No cap. Over 2,000 psi inside."], [5.75, 7.6, "The valve snaps off."], [7.75, 9.4, "It can go through a block wall."], [9.5, 11.2, "60 times the pressure of a car tyre."],
          [11.4, 13.3, "Same knock. Now chained, cap on."], [13.4, 15.45, "It stays where it is."]],
         {"size": 168, "cap": 74, "box": y, "boxFg": "#111", "upper": True}, {"bg": "rgba(10,12,16,.87)", "accent": y, "font": '"DIN Condensed", "Impact"', "ok": "#3DDC84"},
