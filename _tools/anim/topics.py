@@ -465,12 +465,12 @@ def cork_film():
     assert abs(1.1 / (50 * .44704) - .049) < .001 and 90 / 30 == 3
     p = "#FFE27A"
     return film(
-        "cork", 455, [["This can hit your eye"], ["before you"], ["blink", p]],
-        [[2.7, 4.1, "Up to 50 mph."], [4.25, 6.7, "Fast enough to shatter glass."], [6.95, 9.55, "3 times the pressure of a car tyre."],
+        "cork", 455, [["This can hit your eye"], ["before you blink", p]],
+        [[2.7, 4.1, "Up to 50 mph."], [4.25, 6.7, "Fast enough to shatter glass."], [6.95, 9.55, "Up to 3 times the pressure of a car tyre."],
          [9.75, 11.3, "Chill it. Tilt it 45° away from people."], [11.4, 13.0, "Towel on. Twist the bottle, not the cork."], [13.15, 15.1, "A quiet pop. Nobody gets hurt."]],
         {"size": 132, "cap": 62, "w": 700, "box": "rgba(0,38,44,.82)", "boxFg": "#fff", "r": 40}, {"bg": "rgba(0,34,40,.88)", "accent": p, "font": '"Bodoni 72", "Didot"', "ok": "#9BF0D0"},
         [{"k": "count", "a": 2.62, "b": 4.1, "c": 6.7, "v0": 0, "v1": .05, "dec": 3, "unit": " s", "x": 540, "y": 400, "size": 150, "col": p, "label": "1.1 metres, 30 times slower"}, {"k": "flash", "a": 4.12},
-         {"k": "tag", "a": 7.1, "c": 9.6, "big": "30 psi", "label": "car tyre", "x": 370, "y": 520}, {"k": "tag", "a": 7.9, "c": 9.6, "big": "90 psi", "label": "bottle, up to", "x": 800, "y": 760}], "waltz",
+         {"k": "tag", "a": 7.1, "c": 9.6, "big": "30 psi", "label": "car tyre", "x": 370, "y": 440}, {"k": "tag", "a": 7.9, "c": 9.6, "big": "90 psi", "label": "in the bottle", "x": 880, "y": 700}], "waltz",
         ([[0, "cork"], [2.6, "whoosh", .7], [4.1, "glass"], [4.1, "hit"], [6.8, "whoosh", .5], [7.1, "pop", 62], [7.9, "pop", 74], [9.6, "whoosh", .5], [11.4, "creak", .5], [13.05, "pop", 48, 1.6]], ["glassting"]),
         {"rows": [("TIME TO REACH YOUR EYE", "0.05 s", ""), ("UNDER A TOWEL", "quiet pop", "ok")],
          "text": "Chill it well, never shake it, and point it away from every face.",
