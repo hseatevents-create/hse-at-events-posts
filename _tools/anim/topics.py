@@ -479,10 +479,27 @@ def cork_film():
         shake=[[4.12, 20]])
 
 
+
+def oilfire_film():
+    assert 400 <= .237 * 1700 < 430  # one US cup, litres of steam
+    o = "#FF8A1F"
+    return film(
+        "oilfire", 480, [["One cup of water"], ["did this", o]],
+        [[2.85, 4.35, "Seconds earlier: a pan of oil on fire."], [4.45, 5.9, "Then one cup of water."], [6.1, 7.45, "Water is heavier. It sinks under the oil."], [7.55, 8.92, "Then it turns to steam, 1,700 times bigger."],
+         [9.15, 11.55, "The steam throws the burning oil out."], [11.85, 13.75, "Small, and safe to reach? Lid on, heat off."], [13.9, 15.95, "Not sure? Get out and call for help.", "#A8F0B4"]],
+        {"size": 142, "cap": 62, "w": 900, "upper": True, "stroke": .11}, {"bg": "rgba(16,8,4,.88)", "accent": o, "font": '"Futura"', "ok": "#A8F0B4"},
+        [{"k": "flash", "a": 8.97}], "strings",
+        ([[0, "roar", 2.75, 1.1], [.8, "burn", 1.95, 1], [2.68, "whoosh", .5], [2.75, "burn", 3.3, 1], [4.9, "pour", 1.0], [6.0, "burn", 3.0, .7], [6.35, "drip", 62], [6.7, "drip", 58], [7.1, "drip", 65], [7.6, "sizzle", 1.35], [8.98, "roar", 2.75, 1.4], [9.0, "hit"], [10, "burn", 1.7, 1],
+          [11.67, "burn", 2.2, 1], [13.2, "slide", .5], [13.72, "clang", .5], [13.74, "quench"], [14.25, "click"]], ["bell", 74]),
+        {"rows": [("ONE CUP OF WATER MAKES ABOUT", "400 litres of steam", "sm"), ("WATER ON BURNING OIL", "never", "ok")],
+         "text": "Food stall with a fryer? Class F extinguisher (US: class K), fire blanket, trained staff.",
+         "small": "UK fire services say do not fight a pan fire at home: get out and call 999. The US NFPA accepts a lid on a small one. The fire and the water are computer simulations, shown slower than life."},
+        hookY=1290)
+
 TOPICS = {"a01-gazebo-wind": gazebo_wind, "a02-dropped-spanner": drop, "a03-flash-to-bang": lightning, "a04-stopping-distance": stopping,
           "a05-sling-angle": sling, "a06-crowd-density-3d": density, "a07-noise-time": noise,
           "a08-rain-on-roof": rain, "a09-coiled-cable": cable, "a10-forklift-tip": forklift, "a11-bbq-in-tent": bbqco, "a12-entry-lanes": queue,
           "a13-food-left-out": bacteria, "a14-ladder-angle": ladder, "a15-fire-growth": fire, "a16-push-on-rail": push, "a17-hot-car": car,
           "a18-reversing-blind-spot": radar, "a19-lift-close": lift, "a20-fuse-or-rcd": rcd,
           "a21-dry-christmas-tree": dry_tree,
-          "v01-domino-chain": domino_film, "v02-gas-cylinder-rocket": cylinder_film, "v03-trench-collapse": trench_film, "v04-sparkler-heat": sparkler_film, "v05-champagne-cork": cork_film}
+          "v01-domino-chain": domino_film, "v02-gas-cylinder-rocket": cylinder_film, "v03-trench-collapse": trench_film, "v04-sparkler-heat": sparkler_film, "v05-champagne-cork": cork_film, "v06-water-on-oil-fire": oilfire_film}

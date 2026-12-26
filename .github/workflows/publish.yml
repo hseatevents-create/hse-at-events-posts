@@ -6,12 +6,14 @@ on:
   schedule:
     - cron: "0 12 * * *"  # 12:00 UTC daily = 12:00 UK in winter; only posts whose queue date has come are published
     - cron: "0 14 * * *"  # 14:00 UTC daily: timed posts only (queue items with "at"), the animated Reels
-    # Evening Reels v01 to v05 (24 to 28 Dec 2026): timed posts only. GitHub usually starts 30 to 50 min late, so these are early on purpose.
+    # Reels v01 to v06 (24 to 28 Dec 2026): timed posts only. GitHub usually starts 30 to 50 min late, so these are early on purpose.
     # The second line of each pair is a spare in case GitHub drops the first; it does nothing if the Reel is already out.
     - cron: "37 18 24 12 *"
     - cron: "47 19 24 12 *"
     - cron: "49 19 25 12 *"
     - cron: "56 20 25 12 *"
+    - cron: "50 15 26 12 *"  # v06, extra afternoon Reel, about 16:30
+    - cron: "55 16 26 12 *"
     - cron: "18 20 26 12 *"
     - cron: "23 21 26 12 *"
     - cron: "11 18 27 12 *"
