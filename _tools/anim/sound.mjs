@@ -26,8 +26,21 @@ const V = {
   taiko: (t, g = 1, h = 62) => add(t, .9, (x) => sin(TAU * (h * x + .5 * (1 - exp(-x * 18)))) * exp(-x * 5) + rnd() * exp(-x * 90) * .4, .6 * g),
   shaker: (t, g = 1) => add(t, .07, (x) => rnd() * sin(Math.PI * x / .07) ** 2, .1 * g, .35),
   ride: (t, g = 1) => { let p = 0; add(t, .5, (x) => { const n = rnd(), v = n - p; p = n; return (v * .5 + sin(TAU * 5230 * x) * .12 + sin(TAU * 7411 * x) * .1) * exp(-x * 9); }, .07 * g, .3); },
+  felt: (t, n, g = 1) => { const f0 = hz(n), dk = .55 * 2 ** ((n - 45) / 20), H = Math.min(12, Math.floor(6000 / f0)), br = .55 - .12 * Math.min(1.5, g), k = lp(.06);  // soft piano note, rings out by itself
+    for (const [q, pan] of [[1, -.25], [1.0007, .25]]) add(t, 5, (x) => { let v = 0; for (let h = 1; h <= H; h++) v += sin(TAU * f0 * q * h * Math.sqrt(1 + .00035 * h * h) * x) * exp(-br * (h - 1)) * (.7 * exp(-x * dk * (1 + .5 * h) * 1.8) + .3 * exp(-x * dk * .6 * (1 + .3 * h))); return (v + .25 * k(rnd()) * exp(-x * 45)) * Math.min(1, x * 220) * Math.min(1, (5 - x) * 2); }, .058 * g, pan + (n - 57) / 90); },
+  soft: (t, notes, d, g = 1) => notes.forEach((n, i) => [-.04, .04].forEach((q) => add(t, d, (x) => { const w = TAU * hz(n + q) * x; return (sin(w) + .3 * sin(2 * w) + .12 * sin(3 * w)) * (.88 + .12 * sin(x * 1.7 + i)) * Math.min(1, x / .7) * Math.min(1, (d - x) / .6); }, .036 * g, q * 12))),  // round, warm held chord
   crackle: (rate, g = 1) => { for (let t = 0; t < T; t += -Math.log(Math.abs(rnd()) + 1e-4) / rate) add(t, .02, (x) => rnd() * exp(-x * 320), g * (.08 + .2 * Math.abs(rnd()) ** 3), rnd() * .6); },
 };
+let ROOM = 0;  // a bed sets this to put its music (not the effects) in a hall
+function hall(wet) {
+  const inp = Float32Array.from(L, (v, i) => (v + R[i]) * .02);
+  for (const [buf, sp] of [[L, 0], [R, 23]]) {
+    const out = new Float32Array(N);
+    for (const d of [1116, 1188, 1277, 1356, 1422, 1491, 1557, 1617]) { const c = new Float32Array(d + sp); let j = 0, y = 0; for (let i = 900; i < N; i++) { const o = c[j]; y += .62 * (o - y); c[j] = inp[i - 900] + y * .87; if (++j === c.length) j = 0; out[i] += o; } }
+    for (const d of [556, 441, 341, 225]) { const c = new Float32Array(d + sp); let j = 0; for (let i = 0; i < N; i++) { const o = c[j], x = out[i]; c[j] = x + o * .5; out[i] = o - x; if (++j === c.length) j = 0; } }
+    for (let i = 0; i < N; i++) buf[i] = buf[i] * (1 - wet * .4) + out[i] * wet * 2;
+  }
+}
 const every = (step, fn, from = 0, to = T) => { for (let i = 0; from + i * step < to - .05; i++) fn(from + i * step, i); };
 const BEDS = {
   tension() { V.pad(0, [38, 45], T, 1.3); every(4, (t, i) => V.pad(t, [[62, 65], [60, 64], [58, 62], [57, 61]][i % 4], 4.2, .45));
@@ -90,12 +103,20 @@ const BEDS = {
     every(b * 4, (t, i) => [[0, 29], [.75, 29], [2.5, i % 2 ? 32 : 27]].forEach(([q, n]) => on(t + q * b) && s808(t + q * b, n))); every(b, (t, i) => { if (on(t) && i % 2) { V.clap(t, 1.3); V.snare(t, .6); } });
     every(b / 4, (t, i) => { if (!on(t)) return; V.hat(t, 1.3, 90); if (i % 16 === 7 || i % 16 === 14) [1, 2, 3].forEach((q) => V.hat(t + q * b / 16, 1.1, 110)); });
     every(b / 4, (t, i) => { if (on(t)) gl(t, [77, 80, 84, 87, 84, 80, 75, 80][i % 8] - (Math.floor(i / 16) % 2 ? 2 : 0)); }); V.pad(a, [29, 36], z - a + .5, 1.5, .012); every(1.15, (t) => gl(t, 72, 1.6), a + .4, z); },
-  strings() {  // racing low strings that climb until the fireball, then one calm chord when the lid is on
-    const b = 60 / 138, bow = (t, n, d, g, pan) => [-.06, .05].forEach((q, i) => { const f = lp(.16); add(t, d, (x) => f(2 * ((x * hz(n + q) * (1 + .002 * sin(x * 34))) % 1) - 1) * Math.min(1, x * 90) * Math.min(1, (d - x) * 28), g, pan + i * .2); });
-    const run = (from, to, up) => every(b / 4, (t, i) => { const bar = Math.floor(i / 16), k = (t - from) / (to - from), r = [38, 38, 34, 36][bar % 4] + (up && k > .7 ? 12 : 0); bow(t, r + [0, 12, 0, 7, 0, 12, 3, 7][i % 8], b / 4 * .8, (.13 + .13 * k) * (i % 4 ? .75 : 1.2), -.3); if (i % 8 === 0) V.taiko(t, .35 + .35 * k, 50); }, from, to);
-    run(2.7, 8.75, 1); run(9.35, 11.6, 0); every(b * 4, (t, i) => [62, 65, 69].forEach((n, j) => bow(t, n + [0, 0, 1, 3][i % 4], b * 3.9, .05 + .012 * i, .1 * j)), 4.4, 8.6);
-    add(6.2, 2.6, (x) => sin(TAU * (110 * x + 60 * x * x)) * (x / 2.6) ** 2 * Math.min(1, (2.6 - x) * 40), .16);
-    [[13.8, [38, 50, 57, 62, 66]], [16.6, [43, 50, 59, 62, 67]], [19.2, [38, 50, 57, 62, 66]]].forEach(([t, c]) => c.forEach((n, j) => { const f = lp(.05), d = 3.1; add(t, d, (x) => f(2 * ((x * hz(n)) % 1) - 1) * Math.min(1, x * 2) * Math.min(1, (d - x) * 1.6), .17, j / 5 - .4); })); },
+  piano() {  // dark felt piano that tightens, holds its breath before the fireball, then turns warm when the lid is on (cut to v06)
+    ROOM = .3; const p = (t, ns, g = 1) => [ns].flat().forEach((n) => V.felt(t, n, g)), arp = (t, ns, st, g0, g1) => ns.forEach((n, i) => p(t + i * st, n, g0 + (g1 - g0) * i / ns.length));
+    p(0, [26, 38, 45], 1.3); p(2.85, 38, .8); arp(2.85, [62, 69, 65, 69], .39, .5, .6); p(4.42, 34, .8); arp(4.42, [58, 65, 62, 65], .39, .55, .65);
+    p(6, [31, 43], .8); arp(6, [55, 62, 58, 62, 67, 62], .215, .5, .75); p(7.3, [33, 45], .95); arp(7.3, [57, 64, 61, 64, 69, 73], .215, .75, 1.05);
+    p(8.97, [26, 38, 50, 53, 57], 1.5); p(10.1, 69, .6); p(10.7, 65, .55); p(11.25, 64, .5);
+    [[11.85, [34, 46], [53, 58, 62]], [12.9, [36, 48], [55, 60, 64]], [13.85, [29, 41], [57, 60, 65, 72]], [16, [34, 46], [58, 62, 65, 69]], [17.7, [36, 48], [55, 60, 64, 67]], [19.4, [29, 41], [57, 60, 65, 69, 77]]].forEach(([t, lo, hi]) => { p(t, lo, .65); arp(t + .02, hi, .3, .6, .5); });
+    p(15.1, 69, .45); V.soft(2.8, [38, 45], 5.6, .5); V.soft(11.7, [46, 53], 2.3, .6); V.soft(13.7, [41, 53, 60], 2.5, .6); V.soft(16, [46, 58, 65], 1.9, .5); V.soft(17.6, [48, 60, 64], 2, .5); V.soft(19.3, [41, 53, 60, 65], 3.2, .6); },
+  deep() {  // slow film drums and a low hum, silence before the fireball, a soft warm chord at the end (cut to v06)
+    ROOM = .34; const boom = (t, g = 1) => add(t, 2.4, (x) => { const w = TAU * (47 * x + 1.1 * (1 - exp(-x * 22))); return Math.tanh(1.8 * (sin(w) + .35 * sin(2 * w) * exp(-x * 5))) * exp(-x * 2.4) * Math.min(1, x * 400); }, .5 * g);
+    boom(0, 1); boom(8.97, 1.2); boom(8.97 + .55, .5); [2.85, 4.42, 6, 7, 7.75].forEach((t, i) => { boom(t, .4 + .07 * i); boom(t + .3, .25 + .04 * i); });
+    V.soft(2.7, [38, 45, 50], 3.5, .7); V.soft(5.9, [38, 46, 50], 1.6, .9); V.soft(7.2, [37, 45, 52], 1.45, 1.1); V.soft(9.2, [38, 45], 2.7, .7);
+    const f = lp(.02); add(6.4, 2.22, (x) => { const q = x / 2.22; return f(rnd(), .02 + .2 * q * q) * q * q * Math.min(1, (2.22 - x) * 30); }, .7);
+    [[11.7, [46, 53, 62], 1.5], [12.8, [48, 55, 64], 1.3], [13.75, [41, 53, 60, 69], 2.7], [16, [46, 58, 65, 74], 2.1], [17.7, [48, 60, 67, 76], 2.1], [19.3, [41, 53, 65, 72, 77], 3.2]].forEach(([t, c, d]) => { V.soft(t, c, d, .8); boom(t, .22); }); },
+  room() { ROOM = .12; const f = lp(.02), h = lp(.004); add(0, T, (x) => { const n = rnd(); return f(n) * .5 + h(n); }, .12); },  // no music: only the quiet of the kitchen
   waltz() {  // small string orchestra in three
     const b = 60 / 176, st = (t, n, d, g = 1) => { const f = lp(.16); add(t, d, (x) => f(((x * hz(n)) % 1) + ((x * hz(n) * 1.004 + .004 * sin(TAU * 5.5 * x)) % 1) - 1) * Math.min(1, x * 22) * Math.min(1, (d - x) * 9), .17 * g, (n % 7) / 9 - .3); };
     const ch = [[43, 59, 62], [43, 59, 62], [38, 60, 66], [38, 60, 66], [45, 60, 64], [38, 60, 66], [43, 59, 67], [43, 62, 67]], m = [[74, 2], [79, 1], [83, 2], [81, 1], [78, 2], [76, 1], [74, 3], [76, 2], [81, 1], [84, 1], [83, 1], [81, 1], [79, 2], [74, 1], [71, 3]];
@@ -141,6 +162,7 @@ const FX = {
   stab: (t, n = 57) => [0, 4, 7, 10].forEach((q) => V.brass(t, n + q, .45, .9)),
 };
 BEDS[cfg.bed]();
+if (ROOM) hall(ROOM);
 if (cfg.wind) {  // wind noise that follows the wind speed on screen
   const at = (t) => { const w = cfg.wind; for (let i = 1; i < w.length; i++) if (t <= w[i][0]) return w[i - 1][1] + (w[i][1] - w[i - 1][1]) * (t - w[i - 1][0]) / (w[i][0] - w[i - 1][0]); return w.at(-1)[1]; };
   for (const p of [-.5, .5]) { let lo = 0, bp = 0; add(0, T, (x) => { const v = at(Math.min(x, END)) / 20 * (.85 + .15 * sin(x * 2.3 + p * 4)), c = .02 + .1 * v; lo += c * bp; bp += c * (rnd() - lo - .35 * bp); return bp * v * v * (x > END ? Math.max(.15, 1 - (x - END)) : 1); }, 1.1, p); }
