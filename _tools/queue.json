@@ -118,7 +118,7 @@
   {
     "post": "a02-dropped-spanner",
     "type": "reel",
-    "date": "2026-12-27",
+    "date": "2026-12-31",
     "at": "14:00",
     "approved": true,
     "published_id": null
@@ -140,9 +140,10 @@
   {
     "post": "sim12-far-exit",
     "type": "reel",
-    "date": "2026-12-29",
+    "date": "2026-12-27",
     "approved": true,
-    "published_id": null
+    "published_id": null,
+    "at": "11:00"
   },
   {
     "post": "a05-sling-angle",
@@ -169,7 +170,7 @@
   {
     "post": "sim02-gate-panels",
     "type": "reel",
-    "date": "2026-12-31",
+    "date": "2026-12-29",
     "approved": true,
     "published_id": null
   },

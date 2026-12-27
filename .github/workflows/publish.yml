@@ -16,6 +16,7 @@ on:
     - cron: "55 16 26 12 *"
     - cron: "18 20 26 12 *"
     - cron: "23 21 26 12 *"
+    - cron: "0 11 27 12 *"  # sim12 at 11:00; started by hand on time, this is the spare
     - cron: "11 18 27 12 *"
     - cron: "21 19 27 12 *"
     - cron: "24 19 28 12 *"
