@@ -142,8 +142,9 @@
     "type": "reel",
     "date": "2026-12-27",
     "approved": true,
-    "published_id": null,
-    "at": "11:00"
+    "published_id": "17923939392553093",
+    "at": "11:00",
+    "published_on": "2026-12-27"
   },
   {
     "post": "a05-sling-angle",
