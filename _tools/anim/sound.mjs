@@ -117,6 +117,25 @@ const BEDS = {
     const f = lp(.02); add(6.4, 2.22, (x) => { const q = x / 2.22; return f(rnd(), .02 + .2 * q * q) * q * q * Math.min(1, (2.22 - x) * 30); }, .7);
     [[11.7, [46, 53, 62], 1.5], [12.8, [48, 55, 64], 1.3], [13.75, [41, 53, 60, 69], 2.7], [16, [46, 58, 65, 74], 2.1], [17.7, [48, 60, 67, 76], 2.1], [19.3, [41, 53, 65, 72, 77], 3.2]].forEach(([t, c, d]) => { V.soft(t, c, d, .8); boom(t, .22); }); },
   room() { ROOM = .12; const f = lp(.02), h = lp(.004); add(0, T, (x) => { const n = rnd(); return f(n) * .5 + h(n); }, .12); },  // no music: only the quiet of the kitchen
+  crowd() {  // crowd simulations sim12 onwards: a tune of its own per video (cfg.tune). No noise-based sounds: many together hiss like an untuned TV
+    ROOM = .22;
+    const thump = (t, g) => add(t, 1.1, (x) => Math.tanh(1.6 * sin(TAU * (50 * x + .8 * (1 - exp(-x * 24))))) * exp(-x * 4.5) * Math.min(1, x * 500), .42 * g);
+    const tick = (t, g = 1) => add(t, .09, (x) => sin(TAU * 1175 * x) * exp(-x * 70) * Math.min(1, x * 900), .05 * g, .25);  // soft wood click
+    const b = 60 / [104, 88, 96, 76][cfg.tune], up = (t) => .55 + .45 * Math.min(1, t / END), E = END - .15;
+    const ch = [[[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [43, 55, 59, 62]], [[38, 50, 53, 57], [38, 50, 55, 58], [34, 50, 53, 58], [33, 49, 52, 57]],
+      [[41, 57, 60, 64], [48, 55, 60, 64], [45, 57, 60, 64], [43, 55, 59, 62]], [[40, 55, 59, 64], [36, 55, 60, 64], [43, 55, 59, 62], [38, 54, 57, 62]]][cfg.tune];
+    const last = [[41, 53, 57, 60, 65], [38, 50, 54, 57, 62], [41, 53, 57, 60, 64], [43, 55, 59, 62, 67]][cfg.tune], c = (t) => ch[Math.floor(t / (4 * b) + 1e-6) % 4];
+    if (cfg.tune === 0) {  // curious: marimba over a light beat
+      every(b / 2, (t, i) => { if ([1, 0, 1, 1, 0, 1, 1, 0][i % 8]) V.marimba(t, c(t)[1 + (i * 2) % 3] + 12, .62 * up(t)); tick(t, i % 2 ? .5 : .9); }, 0, E); every(b, (t, i) => { thump(t, i % 4 ? .35 : .8); if (i % 4 === 0) V.felt(t, c(t)[0], .8); }, 0, E); }
+    if (cfg.tune === 1) {  // tense: low drums and a ticking clock
+      every(b, (t, i) => { thump(t, i % 4 === 0 ? 1 : .3); if (i % 4 === 3) thump(t + b * .5, .55); tick(t, 1.1); tick(t + b / 2, .7); }, 0, E); every(b * 4, (t) => { V.soft(t, c(t).slice(0, 3), Math.min(b * 4.2, E - t + .2), .9 * up(t)); V.felt(t + b * 2, c(t)[2], .6 * up(t)); V.felt(t + b * 2.5, c(t)[3], .55 * up(t)); }, 0, E - .5); }
+    if (cfg.tune === 2) {  // warm: rolling plucked chords, end of the show
+      every(b / 2, (t, i) => V.pluck(t, c(t)[[1, 2, 3, 2, 1, 3, 2, 3][i % 8]] + (i % 8 === 5 ? 12 : 0), .62 * up(t), 5), 0, E); every(b * 4, (t) => V.soft(t, c(t).slice(1), Math.min(b * 4.3, E - t + .3), .75), 0, E - .5); every(b * 2, (t) => { thump(t, .6); V.felt(t, c(t)[0], .7); tick(t + b, 1.3); }, 0, E); }
+    if (cfg.tune === 3) {  // slow walk: piano steps
+      every(b, (t, i) => { V.felt(t, c(t)[1 + i % 3] + (i % 8 === 6 ? 12 : 0), .72 * up(t)); if (i % 2) V.felt(t + b / 2, c(t)[3 - i % 3], .42 * up(t)); if (i % 4 === 0) { V.felt(t, c(t)[0], .9); V.soft(t, c(t).slice(0, 2), Math.min(b * 4.3, E - t + .3), .7); } thump(t, i % 2 ? .22 : .5); }, 0, E); }
+    thump(END + .15, 1.3); thump(END + .75, 1.3);  // the two results
+    last.forEach((n, j) => { V.felt(END + .15 + j * .05, n, j ? .75 : 1.2); V.felt(cfg.out + .1 + j * .14, n + (j > 2 ? 12 : 0), .6); }); V.soft(END + .1, last.slice(0, 4), cfg.out - END + .3, .8); V.soft(cfg.out, last.slice(1), T - cfg.out, .8);
+  },
   waltz() {  // small string orchestra in three
     const b = 60 / 176, st = (t, n, d, g = 1) => { const f = lp(.16); add(t, d, (x) => f(((x * hz(n)) % 1) + ((x * hz(n) * 1.004 + .004 * sin(TAU * 5.5 * x)) % 1) - 1) * Math.min(1, x * 22) * Math.min(1, (d - x) * 9), .17 * g, (n % 7) / 9 - .3); };
     const ch = [[43, 59, 62], [43, 59, 62], [38, 60, 66], [38, 60, 66], [45, 60, 64], [38, 60, 66], [43, 59, 67], [43, 62, 67]], m = [[74, 2], [79, 1], [83, 2], [81, 1], [78, 2], [76, 1], [74, 3], [76, 2], [81, 1], [84, 1], [83, 1], [81, 1], [79, 2], [74, 1], [71, 3]];

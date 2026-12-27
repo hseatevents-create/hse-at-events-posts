@@ -1,0 +1,12 @@
+{
+  "title": "Crowd simulation: the slowest walker sets the time",
+  "pillar": "Crowd safety",
+  "caption": "5 people out of 100 decide how long your exit takes.\n\n100 people walk a 26 m route. In A everyone moves at average walking speed. In B, five of them use a walking frame.\n\nA: everyone out in 0:27. B: 0:41. Six random crowds gave 0:27 at most against 0:35 to 0:45.\n\nWhy it matters: one set of measurements put people using a walking frame at 0.57 m/s on average, less than half of normal walking speed. Others found about 0.35. A plan that only uses the average speed ends before the last people are out.\n\nNorthern Ireland's fire service advises estimating how long a disabled person's evacuation will take, and how much staff support it needs. Ask about access needs when tickets are booked, keep those routes short, and name the people who will help.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue.\n\nNext simulation: a van parked in the exit route. Follow so you see it.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#accessibility",
+    "#evacuation",
+    "#eventprofs"
+  ]
+}

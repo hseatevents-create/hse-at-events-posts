@@ -1,0 +1,12 @@
+{
+  "title": "Crowd simulation: walk to the far exit",
+  "pillar": "Crowd safety",
+  "caption": "Would you leave the queue and walk to the far exit?\n\n300 people stand near one exit. In A everyone uses it. In B stewards send half of them to the empty exit at the other end.\n\nA: everyone out in 1:22. B: 0:53. Six random crowds gave 1:22 to 1:24 against 0:51 to 0:53. The group that walked further got out in 28 seconds on average, instead of 59.\n\nWhy it matters: people tend to head for the exit they know. In the 2003 Station nightclub fire, about two thirds of the people inside tried to leave through the main entrance, where a crush formed (NIST). A review of 126 real evacuation videos found that staff guiding people to exits works better than anything else they looked at.\n\nGive every exit a steward, and give that steward one job: call people over.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue. In A nobody switches exit; some real people would.\n\nNext simulation: one gate panel left shut. Follow so you see it.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#evacuation",
+    "#eventprofs"
+  ]
+}
