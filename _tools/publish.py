@@ -10,16 +10,14 @@ Env vars:
   IG_USER_ID       optional; if empty, the first account from me/assigned_instagram_accounts
   BASE_URL         public URL of this folder, e.g. https://raw.githubusercontent.com/<you>/<repo>/main
 
-A queue item with "at": "14:00" (UTC) goes out in the workflow's second daily run, which uses
---timed-only. Any other time needs its own cron line in publish.yml (the evening Reels have theirs). If that run is missed, the next
-daily run posts it first.
+A queue item goes out in the first run after its "date" and "at" (UTC), the oldest first, one item per run. The three daily
+slots and their spare runs are in publish.yml. If a run is missed, the next one posts the late item.
 
 Usage:
   python3 publish.py --dry-run       # show what would be posted, check images exist; no API calls
   python3 publish.py                 # publish one post (if one is due) and update queue.json
-  python3 publish.py --timed-only    # only timed ("at") posts that are due
 """
-import datetime, json, os, sys, time, urllib.parse, urllib.request
+import datetime, json, os, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,12 +36,10 @@ def call(method, path, **params):
         sys.exit(f"Instagram API error on {path}: {e.code} {e.read().decode()[:500]}")
 
 
-def next_due(queue, now, timed_only=False):
-    """now: "YYYY-MM-DDTHH:MM" UTC. Timed posts that are due go first; --timed-only takes nothing else."""
-    ready = [i for i in queue if i.get("approved") and not i.get("published_id") and not i.get("failed")
-             and f'{i["date"]}T{i.get("at", "00:00")}' <= now]
-    timed = [i for i in ready if i.get("at")]
-    return (timed or ([] if timed_only else ready) or [None])[0]
+def next_due(queue, now):
+    """The oldest approved item that is due; now: "YYYY-MM-DDTHH:MM" UTC."""
+    when = lambda i: f'{i["date"]}T{i.get("at", "00:00")}'
+    return min((i for i in queue if i.get("approved") and not i.get("published_id") and not i.get("failed") and when(i) <= now), key=when, default=None)
 
 
 def main():
@@ -51,7 +47,7 @@ def main():
     queue = json.loads(QUEUE.read_text())
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M")
     today = now[:10]
-    item = next_due(queue, now, timed_only="--timed-only" in sys.argv)
+    item = next_due(queue, now)
     if not item:
         print("nothing due: no approved, unpublished post dated (and timed) now or earlier")
         return
@@ -77,7 +73,9 @@ def main():
     try:
         media_id = publish(urls, caption, reel)
     except SystemExit as e:
-        if reel:  # a Reel Instagram won't take must not hold up the carousels behind it; delete "failed" to retry
+        # a Reel Instagram won't take must not hold up the posts behind it (delete "failed" to retry); if the key or the
+        # account is refused (codes 4, 10, 190, 200) every post would fail, so it stays in the queue for the next run
+        if reel and not re.search(r'"code":(4|10|190|200)\b', str(e)):
             item["failed"] = f"{today}: {e}"
             QUEUE.write_text(json.dumps(queue, indent=2) + "\n")
         raise
