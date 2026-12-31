@@ -136,6 +136,31 @@ const BEDS = {
     thump(END + .15, 1.3); thump(END + .75, 1.3);  // the two results
     last.forEach((n, j) => { V.felt(END + .15 + j * .05, n, j ? .75 : 1.2); V.felt(cfg.out + .1 + j * .14, n + (j > 2 ? 12 : 0), .6); }); V.soft(END + .1, last.slice(0, 4), cfg.out - END + .3, .8); V.soft(cfg.out, last.slice(1), T - cfg.out, .8);
   },
+  scene() {  // 3D crowd scenes sim16 onwards: cfg.tune picks one of seven tunes, cfg.marks = when each try ends. No noise-based sounds (see crowd)
+    ROOM = .16;
+    const thump = (t, g) => add(t, .9, (x) => Math.tanh(1.6 * sin(TAU * (50 * x + .8 * (1 - exp(-x * 24))))) * exp(-x * 5) * Math.min(1, x * 500), .4 * g);
+    const tick = (t, g = 1) => add(t, .09, (x) => sin(TAU * 1175 * x) * exp(-x * 70) * Math.min(1, x * 900), .05 * g, .25);
+    const S = [
+      { bpm: 108, ch: [[38, 57, 62, 65], [34, 58, 62, 65], [41, 57, 60, 65], [36, 55, 60, 64]] },  // walking groove
+      { bpm: 72, ch: [[33, 57, 60, 64], [29, 57, 60, 65], [38, 57, 62, 65], [28, 56, 59, 64]] },  // heartbeat
+      { bpm: 126, ch: [[36, 60, 64, 67], [41, 60, 65, 69], [43, 59, 62, 67], [36, 60, 64, 67]] },  // playful
+      { bpm: 132, ch: [[45, 60, 64, 67], [38, 60, 65, 69], [43, 59, 65, 69], [36, 59, 64, 67]] },  // bossa
+      { bpm: 88, ch: [[40, 55, 59, 64], [36, 55, 60, 64], [43, 55, 59, 62], [38, 54, 57, 62]] },  // music of bells
+      { bpm: 100, ch: [[36, 55, 60, 63], [44, 56, 60, 63], [41, 56, 60, 65], [43, 55, 59, 62]] },  // march
+      { bpm: 138, ch: [[43, 59, 62, 67], [40, 59, 64, 67], [36, 60, 64, 67], [38, 57, 62, 66]] },  // offbeat organ
+    ][cfg.tune], b = 60 / S.bpm, E = cfg.out - .1, c = (t) => S.ch[Math.floor(t / (4 * b) + 1e-6) % 4], up = (t) => .6 + .4 * Math.min(1, t / E);
+    [
+      () => { every(b / 2, (t, i) => { if ([1, 0, 1, 1, 0, 1, 0, 1][i % 8]) V.bass(t, c(t)[0] + [0, 0, 0, 12, 0, 7, 0, 10][i % 8], b * .42, .55); if (i % 4 === 3 || i % 8 === 6) V.marimba(t, c(t)[1 + i % 3] + 12, .7 * up(t)); }, 0, E); every(b, (t, i) => { thump(t, i % 2 ? .35 : .9); tick(t + b / 2, .9); }, 0, E); },
+      () => { every(b, (t, i) => { thump(t, 1); thump(t + b * .28, .5); if (i % 2) V.felt(t, c(t)[1 + (i >> 1) % 3], .75 * up(t)); }, 0, E); every(4 * b, (t) => V.soft(t, c(t).slice(1), Math.min(4.3 * b, E - t + .3), 1.1 * up(t)), 0, E - .5); },
+      () => { every(b / 3, (t, i) => { if ([1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0][i % 12]) V.marimba(t, c(t)[1 + (i * 5) % 3] + (i % 12 > 6 ? 24 : 12), .6 * up(t)); }, 0, E); every(b, (t, i) => { V.pluck(t, c(t)[0] + (i % 2 ? 7 : 0), 1, 6); thump(t, i % 2 ? .2 : .55); }, 0, E); },
+      () => { every(b / 2, (t, i) => { const k = i % 16; if ([0, 3, 6, 10, 12].includes(k)) c(t).slice(1).forEach((n) => V.pluck(t, n, .48 * up(t), 8)); if (k % 4 === 0) V.bass(t, c(t)[0] + (k % 8 ? 7 : 0), b * .9, .6); tick(t, [0, 3, 6, 10, 13].includes(k) ? 1.3 : .35); }, 0, E); every(2 * b, (t) => thump(t, .5), 0, E); },
+      () => { every(b / 2, (t, i) => V.bell(t, c(t)[[1, 2, 3, 2, 1, 3, 2, 3][i % 8]] + 12, .42 * up(t)), 0, E); every(2 * b, (t) => { V.felt(t, c(t)[0], 1); thump(t, .6); tick(t + b, 1); }, 0, E); },
+      () => { every(b, (t, i) => { V.tom(t, 38, i % 4 ? .5 : 1); if (i % 4 === 3) { V.tom(t + b / 2, 41, .6); V.tom(t + b * .75, 43, .6); } if (i % 2) c(t).slice(1).forEach((n) => V.brass(t, n, .22, .3 * up(t))); V.bass(t, c(t)[0], b * .5, .6); }, 0, E); every(b / 2, (t, i) => i % 2 && V.pluck(t, c(t)[3] + 12, .4, 12), 0, E); },
+      () => { every(b, (t, i) => { c(t).slice(1).forEach((n) => V.organ(t + b / 2, n, b * .3, .85 * up(t))); V.bass(t, c(t)[0] + [0, 4, 7, 4][i % 4], b * .8, .6); thump(t, i % 2 ? .6 : .3); }, 0, E); every(2 * b, (t, i) => V.marimba(t + b * [0, 1.5][i % 2], c(t)[3] + 12, .5), 0, E); },
+    ][cfg.tune]();
+    (cfg.marks ?? []).forEach((t, k) => { thump(t, 1.2); [0, 7, 12].forEach((n, j) => V.felt(t + j * .06, S.ch[0][0] + 24 + n, .75)); });
+    [0, 1, 2, 3].forEach((j) => V.felt(cfg.out + j * .09, S.ch[0][j] + (j ? 12 : 0), .85)); V.soft(cfg.out, S.ch[0].slice(1), T - cfg.out, 1);
+  },
   waltz() {  // small string orchestra in three
     const b = 60 / 176, st = (t, n, d, g = 1) => { const f = lp(.16); add(t, d, (x) => f(((x * hz(n)) % 1) + ((x * hz(n) * 1.004 + .004 * sin(TAU * 5.5 * x)) % 1) - 1) * Math.min(1, x * 22) * Math.min(1, (d - x) * 9), .17 * g, (n % 7) / 9 - .3); };
     const ch = [[43, 59, 62], [43, 59, 62], [38, 60, 66], [38, 60, 66], [45, 60, 64], [38, 60, 66], [43, 59, 67], [43, 62, 67]], m = [[74, 2], [79, 1], [83, 2], [81, 1], [78, 2], [76, 1], [74, 3], [76, 2], [81, 1], [84, 1], [83, 1], [81, 1], [79, 2], [74, 1], [71, 3]];

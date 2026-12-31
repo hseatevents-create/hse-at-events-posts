@@ -1,0 +1,12 @@
+{
+  "title": "3D queue simulation: one long line or five short ones",
+  "pillar": "Crowd safety",
+  "caption": "One long line or five short ones? Same 60 customers, same orders, same 5 bartenders.\n\nFive short lines: the unluckiest person waited 9:02.\nOne long line: 5:15.\n\nIn the five short lines, 28 of the 60 were overtaken by somebody who came later. In the long line, nobody was.\n\nThe surprise: the average wait was about the same, 2:38 and 2:54. One line is not magic and it does not serve more people. It shares out the bad luck, so one big order cannot trap everyone behind it.\n\nWe ran six random evenings. The longest wait was shorter with one line every time (1:03 to 5:15 against 1:55 to 9:02).\n\nIt needs space, though. Keep the line away from exits and walkways.\n\nHow it works: our own queue model. Most orders take 20 to 40 seconds, one in five takes 90 to 150. People join the shortest line and stay in it.\n\nWhich one do you pick at the bar?",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#simulation",
+    "#eventprofs"
+  ]
+}

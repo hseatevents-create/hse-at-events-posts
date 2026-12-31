@@ -1,0 +1,12 @@
+{
+  "title": "3D crowd simulation: where a crowd gets dangerous first",
+  "pillar": "Crowd safety",
+  "caption": "Where does a crowd get dangerous first? Most people point at the narrow part.\n\nLook at the colours. The people inside the narrow part are moving. The people just before it are the ones being squeezed.\n\n300 people, a 10 m route that narrows to 3 m:\nEveryone at once: 2.0 people per m² just before the narrowing, 1.4 inside it.\nLet through 3 a second: 1.0 per m². It took longer, 2:03 instead of 1:28.\n\nReal crowds pack much tighter than our model. In lab tests with volunteers it was about 5 per m² in front of a narrowing and about 1.8 inside it.\n\nSo put your spotter before the narrow part, and have a way to slow people down before they get there.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue.\n\nFollow @hse.at.events for a new crowd simulation every week.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#simulation",
+    "#eventprofs"
+  ]
+}

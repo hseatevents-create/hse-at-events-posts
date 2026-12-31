@@ -1,0 +1,12 @@
+{
+  "title": "3D crowd simulation: wider door or clearer message",
+  "pillar": "Crowd safety",
+  "caption": "The alarm rings and nobody moves. They look around. They finish the drink. Somebody says it is a test.\n\n200 people in one room:\nAlarm bell, 2 m door: everyone out in 3:27.\nAlarm bell, door twice as wide: 3:27.\nClear spoken message, old door: 1:40.\n\nThe door was never the problem. The waiting was. Six random crowds gave the same picture: 3:26 to 3:30, 3:27 to 3:30 and 1:40 to 1:44.\n\nResearch on real responses puts the average time before people start to leave at 1.68 minutes after an alarm sound and 0.68 minutes after a recorded voice message.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue. We spread the starting times evenly around those averages. In a packed room the door width matters much more.\n\nWhat does your alarm say to people? Follow @hse.at.events for the next simulation.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#simulation",
+    "#eventprofs"
+  ]
+}

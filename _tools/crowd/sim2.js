@@ -8,6 +8,8 @@
 //   groups: [{ n, rect:[x0,y0,x1,y1] | line:[x1,y1,x2,y2] + rate (people/s) + from (s), v0, v0spread,
 //              pre:[min,max] s (uniform) | preMean: s (exponential), route:[gate,...] | routes:[[gate,...],...] (each takes the one whose first gate is nearest) }],
 //   measure: [{ rect:[x0,y0,x1,y1] }]  -> density (people/m²) every 0.5 s,
+//   call: { at: s, share, route } (a steward calls: that share of the people still inside, those nearest the new exit compared with their own, take the new route),
+//   vmax: m/s (speed cap, default 2.0),
 //   avoid: true (step aside for oncoming people), noise: m/s per sqrt(s) (random sway) }
 import { writeFileSync, readFileSync } from "node:fs";
 
@@ -75,7 +77,15 @@ export function simulate(o) {
     fx[i] += fn * nx + ft * tx; fy[i] += fn * ny + ft * ty;
   };
 
+  const vmax = o.vmax ?? P.vmax;
+  let called = !o.call;
   while (left > 0 && t < o.maxT) {
+    if (!called && t >= o.call.at) {
+      called = true;
+      const e = gates[o.call.route[0]], gain = (i) => { const m = gates[routeOf[i][leg[i]]]; return Math.hypot(m.mx - x[i], m.my - y[i]) - Math.hypot(e.mx - x[i], e.my - y[i]); };
+      const inside = [...x.keys()].filter((i) => active[i] && !gone[i] && outT[i] < 0).sort((a, b) => gain(b) - gain(a));
+      for (const i of inside.slice(0, Math.round(inside.length * o.call.share))) { routeOf[i] = o.call.route; leg[i] = 0; }
+    }
     for (let i = 0; i < N; i++)  // arrivals: step in when the spot is clear
       if (!active[i] && t >= born[i]) {
         const g = G[grp[i]], [ax, ay, bx, by] = g.line, u = R(), px = ax + u * (bx - ax), py = ay + u * (by - ay);
@@ -160,7 +170,7 @@ export function simulate(o) {
         vx[i] += k * u * Math.cos(th); vy[i] += k * u * Math.sin(th);
       }
       const s = Math.hypot(vx[i], vy[i]);
-      if (s > P.vmax) { vx[i] *= P.vmax / s; vy[i] *= P.vmax / s; }
+      if (s > vmax) { vx[i] *= vmax / s; vy[i] *= vmax / s; }
       const ox = x[i], oy = y[i];
       x[i] += vx[i] * P.dt; y[i] += vy[i] * P.dt;
       // hard walls: crowd pressure must never squeeze anyone through a wall (forces alone allow it)
@@ -168,7 +178,7 @@ export function simulate(o) {
         x[i] = ox; y[i] = oy; const wl = Math.hypot(bx - ax, by - ay), nx = -(by - ay) / wl, ny = (bx - ax) / wl, vn = vx[i] * nx + vy[i] * ny;
         vx[i] -= vn * nx; vy[i] -= vn * ny; break;
       }
-      const sp = Math.min(s, P.vmax);
+      const sp = Math.min(s, vmax);
       if (sp > 0.1) { const k = Math.min(1, P.dt * 6); hx[i] += (vx[i] / s - hx[i]) * k; hy[i] += (vy[i] / s - hy[i]) * k; }
       const hl = Math.hypot(hx[i], hy[i]) || 1; hx[i] /= hl; hy[i] /= hl;
       phase[i] += sp * P.dt * Math.PI / 0.7;

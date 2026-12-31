@@ -1,0 +1,12 @@
+{
+  "title": "3D crowd simulation: 10 people go back for their bags",
+  "pillar": "Crowd safety",
+  "caption": "You are out. You are safe. And your bag is still inside.\n\nHere is what happens to the people behind you when a few walk back in. 250 people leave through one 2.4 m exit:\nNobody goes back: 1:16.\n5 go back: 1:28.\n10 go back: 2:06.\n\nThe 10 vary a lot. Six random crowds gave 1:41 to 2:06, always slower than nobody going back (1:13 to 1:17).\n\nIt happens for real too. In a 2023 evacuation drill in a 22-storey office building in Tokyo, one person walking up one floor stopped people on the stairs across 12 floors.\n\nFire services are clear about it: do not stop for belongings, do not go back in. Put a steward outside the exit to turn people away.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue. The times are for the 250 people leaving.\n\nWould you go back for your phone? Be honest.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#simulation",
+    "#eventprofs"
+  ]
+}
