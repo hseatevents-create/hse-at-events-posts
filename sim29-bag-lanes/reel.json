@@ -1,0 +1,12 @@
+{
+  "title": "3D queue simulation: do no-bag lanes help",
+  "pillar": "Crowd safety",
+  "caption": "Two lanes only for people without a bag. Does everyone get in faster?\n\n120 people, 5 lanes, 4 in 10 carry a bag. Average wait:\nEveryone mixed: 0:53.\nTwo no-bag lanes: 0:50.\nHalf as many bags: 0:20.\n\nThe no-bag lanes were great for people without a bag: 0:55 went down to 0:17. But people with a bag went from 0:49 to 1:41.\n\nSix random crowds gave 0:27 to 0:53, 0:33 to 0:50 and 0:16 to 0:20.\n\nSo a no-bag lane is a good reward for travelling light. The real gain is fewer bags. Tell people before they leave home.\n\nHow it works: our own simple queue model, people one after another at each service point. It is an illustration, not an assessment of a real venue. A different number of lanes can give a different result.\n\nFollow @hse.at.events for more crowd simulations.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#simulation",
+    "#eventprofs"
+  ]
+}

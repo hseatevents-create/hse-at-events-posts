@@ -161,6 +161,38 @@ const BEDS = {
     (cfg.marks ?? []).forEach((t, k) => { thump(t, 1.2); [0, 7, 12].forEach((n, j) => V.felt(t + j * .06, S.ch[0][0] + 24 + n, .75)); });
     [0, 1, 2, 3].forEach((j) => V.felt(cfg.out + j * .09, S.ch[0][j] + (j ? 12 : 0), .85)); V.soft(cfg.out, S.ch[0].slice(1), T - cfg.out, 1);
   },
+  light() {  // 3D crowd scenes sim23 onwards: ten light, bright tunes without drums; cfg.tune and cfg.marks as in scene
+    ROOM = .2;
+    const flute = (t, n, d, g = 1) => add(t, d, (x) => { const w = TAU * hz(n) * x + .035 * Math.min(1, x * 3) * sin(TAU * 5.2 * x) * hz(n) / 60; return (sin(w) + .16 * sin(2 * w) + .05 * sin(3 * w)) * Math.min(1, x * 14) * Math.min(1, (d - x) * 9); }, .13 * g, .1);
+    const glock = (t, n, g = 1) => add(t, 1.4, (x) => (sin(TAU * hz(n) * x) * exp(-x * 4) + .3 * sin(TAU * hz(n) * 2.76 * x) * exp(-x * 11)) * Math.min(1, x * 900), .13 * g, (n % 5) / 8 - .25);
+    const pan = (t, n, g = 1) => add(t, .9, (x) => (sin(TAU * hz(n) * x) + .45 * sin(TAU * hz(n) * 2.003 * x) * exp(-x * 5) + .18 * sin(TAU * hz(n) * 3.01 * x) * exp(-x * 9)) * exp(-x * 5) * Math.min(1, x * 250), .2 * g, (n % 7) / 9 - .3);
+    const S = [
+      { bpm: 104, ch: [[48, 60, 64, 67], [45, 60, 64, 69], [41, 60, 65, 69], [43, 59, 62, 67]] },  // strummed ukulele
+      { bpm: 88, ch: [[50, 62, 66, 69], [47, 62, 66, 71], [43, 62, 67, 71], [45, 61, 64, 69]] },  // plucked thumb piano
+      { bpm: 132, ch: [[41, 60, 65, 69], [46, 62, 65, 70], [43, 58, 62, 67], [48, 60, 64, 67]] },  // piano in three
+      { bpm: 116, ch: [[43, 59, 62, 67], [48, 60, 64, 67], [40, 59, 64, 67], [50, 57, 62, 66]] },  // marimba and flute
+      { bpm: 80, ch: [[52, 64, 68, 71], [49, 64, 68, 73], [45, 64, 69, 73], [47, 63, 66, 71]] },  // glockenspiel
+      { bpm: 120, ch: [[51, 62, 65, 67], [48, 58, 63, 67], [53, 60, 63, 68], [46, 58, 62, 68]] },  // light swing
+      { bpm: 112, ch: [[45, 61, 64, 69], [50, 62, 66, 69], [52, 62, 64, 68], [45, 61, 64, 69]] },  // steel pans
+      { bpm: 98, ch: [[46, 62, 65, 70], [51, 63, 67, 70], [48, 60, 63, 67], [53, 60, 65, 69]] },  // whistled tune
+      { bpm: 70, ch: [[44, 60, 63, 68], [41, 60, 65, 68], [49, 61, 65, 68], [51, 61, 63, 67]] },  // slow warm piano
+      { bpm: 94, ch: [[47, 63, 66, 71], [40, 64, 68, 71], [44, 63, 68, 71], [42, 61, 66, 70]] },  // harp
+    ][cfg.tune], b = 60 / S.bpm, E = cfg.out - .1, bar = cfg.tune === 2 ? 3 * b : 4 * b, c = (t) => S.ch[Math.floor(t / bar + 1e-6) % 4], hum = (g, o = 0) => every(bar, (t) => V.soft(t, c(t).slice(1).map((n) => n + o), Math.min(bar * 1.08, E - t + .3), g), 0, E - .5);
+    [
+      () => { every(b / 2, (t, i) => { const k = i % 8; if ([0, 2, 3, 5, 6, 7].includes(k)) c(t).slice(1).forEach((n, j) => V.pluck(t + (k % 2 ? 2 - j : j) * .014, n + 12, k % 4 ? .3 : .48, 9)); if (k % 4 === 0) V.pluck(t, c(t)[0], .8, 5); }, 0, E); every(b, (t, i) => { if ([1, 0, 1, 1, 0, 1, 1, 0][i % 8]) glock(t, c(t)[1 + (i * 2) % 3] + 24, .6); }, 4 * b, E); },
+      () => { every(b / 2, (t, i) => pan(t, c(t)[[1, 3, 2, 3, 1, 2, 3, 2][i % 8]] + (i % 8 === 4 ? 12 : 0), i % 2 ? .55 : .85), 0, E); every(2 * b, (t) => V.pluck(t, c(t)[0], .8, 3.5), 0, E); hum(.5); },
+      () => { every(b, (t, i) => { if (i % 3 === 0) V.felt(t, c(t)[0], .75); else c(t).slice(1).forEach((n) => V.felt(t, n, .26)); }, 0, E); every(3 * b, (t, i) => [[3, 0], [2, 1.5], [3, 2]].forEach(([k, q]) => i % 4 === 3 && q ? 0 : V.felt(t + q * b, c(t)[k] + 12, .6)), 3 * b, E - b * 2); },
+      () => { every(b / 2, (t, i) => { if ([1, 0, 1, 1, 0, 1, 1, 0][i % 8]) V.marimba(t, c(t)[1 + (i * 2) % 3] + (i % 8 > 4 ? 12 : 0), .7); }, 0, E); every(2 * b, (t, i) => V.pluck(t, c(t)[0] + (i % 2 ? 7 : 0), .8, 5), 0, E); every(2 * b, (t, i) => flute(t, c(t)[[3, 2, 3, 1][i % 4]] + 12, Math.min(E - t, b * (i % 2 ? .9 : 1.8)), .7), 4 * b, E - .4); },
+      () => { every(b / 2, (t, i) => { if (i % 8 !== 7) glock(t, c(t)[[3, 1, 2, 3, 2, 1, 2][i % 8]] + 12, i % 4 ? .55 : .85); }, 0, E); every(2 * b, (t) => V.felt(t, c(t)[0], .55), 0, E); hum(.7); },
+      () => { every(b, (t, i) => { V.pluck(t, c(t)[0] + [0, 4, 7, 9][i % 4], .9, 6); if (i % 2) c(t).slice(1).forEach((n) => V.organ(t, n, b * .22, .35)); V.pluck(t + b * .66, c(t)[3] + 12, i % 2 ? .3 : .12, 14); }, 0, E); every(b, (t, i) => { if ([1, 1, 0, 1, 0, 1, 1, 0][i % 8]) V.felt(t + (i % 2 ? b * .66 : 0), c(t)[1 + (i * 2 + 1) % 3] + 12, .5); }, 4 * b, E - b); },
+      () => { every(b / 2, (t, i) => { const k = i % 8; if ([0, 1, 3, 4, 6].includes(k)) pan(t, c(t)[1 + (i * 2 + k) % 3] + 12, .85); if ([0, 3, 6].includes(k)) V.pluck(t, c(t)[0] + (k === 3 ? 7 : 0), .85, 6); if (k % 2) c(t).slice(1).forEach((n) => V.pluck(t, n, .16, 16)); }, 0, E); },
+      () => { every(b, (t, i) => { if (i % 2) c(t).slice(1).forEach((n, j) => V.pluck(t + j * .012, n, .42, 10)); else V.pluck(t, c(t)[0] + (i % 4 ? 7 : 0), .85, 5); }, 0, E); [[0, 3, 1], [1, 2, .5], [1.5, 3, .5], [2, 1, 1.5], [4, 2, 1], [5, 3, .5], [5.5, 2, .5], [6, 3, 1.6]].forEach(([q, k, d]) => every(8 * b, (t) => { const a = t + q * b; if (a + d * b < E) flute(a, c(a)[k] + 24, d * b * .95, .5); }, 0, E)); },
+      () => { every(b, (t, i) => { if (i % 4 === 0) V.felt(t, c(t)[0], .7); V.felt(t + (i % 2 ? b / 2 : 0), c(t)[[2, 3, 1, 3][i % 4]] + (i % 4 === 3 ? 12 : 0), .5); }, 0, E); hum(1.1); },
+      () => { every(b / 4, (t, i) => { const k = [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 2, 1][i % 16], q = c(t); V.pluck(t, k ? q[1 + (k - 1) % 3] + 12 * Math.floor((k - 1) / 3) : q[0], k ? .42 : .75, 5); }, 0, E); hum(.6); },
+    ][cfg.tune]();
+    (cfg.marks ?? []).forEach((t) => [1, 2, 3].forEach((j) => glock(t + j * .07 - .07, S.ch[0][j] + 24, .9)));
+    [0, 1, 2, 3].forEach((j) => V.felt(cfg.out + j * .09, S.ch[0][j] + (j ? 12 : 0), .7)); V.soft(cfg.out, S.ch[0].slice(1), T - cfg.out, .9);
+  },
   waltz() {  // small string orchestra in three
     const b = 60 / 176, st = (t, n, d, g = 1) => { const f = lp(.16); add(t, d, (x) => f(((x * hz(n)) % 1) + ((x * hz(n) * 1.004 + .004 * sin(TAU * 5.5 * x)) % 1) - 1) * Math.min(1, x * 22) * Math.min(1, (d - x) * 9), .17 * g, (n % 7) / 9 - .3); };
     const ch = [[43, 59, 62], [43, 59, 62], [38, 60, 66], [38, 60, 66], [45, 60, 64], [38, 60, 66], [43, 59, 67], [43, 62, 67]], m = [[74, 2], [79, 1], [83, 2], [81, 1], [78, 2], [76, 1], [74, 3], [76, 2], [81, 1], [84, 1], [83, 1], [81, 1], [79, 2], [74, 1], [71, 3]];

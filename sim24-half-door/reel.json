@@ -1,0 +1,12 @@
+{
+  "title": "3D crowd simulation: one half of the door is bolted",
+  "pillar": "Crowd safety",
+  "caption": "It is a 3 m door. But one half is bolted at the top, and nobody noticed.\n\n250 people:\nBoth halves open: everyone out in 0:59.\nOne half bolted: 2:18.\n\nSix random crowds gave 0:57 to 0:59 and 2:16 to 2:22.\n\nA door counts only for the part that really opens. Walk round before the public comes in and open every exit all the way, both halves.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue. Narrow doors jam more in this model than in most tests with calm people, where half the width means roughly twice the time.\n\nFollow @hse.at.events for more crowd simulations.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#simulation",
+    "#eventprofs"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "3D crowd simulation: a fence outside the exit",
+  "pillar": "Crowd safety",
+  "caption": "The exit is open, signed and lit. Then you step outside and there is a fence.\n\n250 people, a 2 m exit:\nFence 1 m outside the door: everyone out in 2:24.\nFence 3 m away: 1:51.\nNo fence: 1:36.\n\nSix random crowds gave 2:16 to 2:25, 1:48 to 1:51 and 1:33 to 1:36.\n\nPeople have to get away from the door, or the ones behind them cannot come out. Bins, bikes, parked vans and queue barriers do the same as this fence.\n\nWalk through your own exits before you open. Do not stop at the door.\n\nHow it works: a social force model (Helbing et al., Nature 2000) with people walking at about 1.3 m/s. It is an illustration, not an assessment of a real venue.\n\nFollow @hse.at.events for more crowd simulations.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#simulation",
+    "#eventprofs"
+  ]
+}

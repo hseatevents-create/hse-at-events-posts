@@ -9,9 +9,10 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
-import make2, queue_bar, reel, scenes4  # noqa: E402
+import make2, queue_bar, queue_lines, reel, scenes4, scenes5  # noqa: E402
 
 B, ROOT = reel.BRAND, HERE.parent.parent
+SCENES = {**scenes4.SCENES, **scenes5.SCENES}
 HOLD, END, SEEDS = .7, 6.0, [1, 2, 3, 4, 5]
 
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -58,6 +59,7 @@ function person(x, y, col, i, walk, ang, o = {}) {
   ctx.strokeStyle = c2; ctx.lineWidth = .115 * s; for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(a + k * bw * .98, y0 + .1 * s); ctx.lineTo(a + k * bw * 1.08 - sw * k * .05 * s, up(.82)); ctx.stroke(); }
   const g = ctx.createLinearGradient(a - bw, 0, a + bw, 0); g.addColorStop(0, css(col, 1.14)); g.addColorStop(.55, css(col)); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(a - bw, y0, 2 * bw, y1 - y0, [bw * .8, bw * .8, bw * .4, bw * .4]); ctx.fill();
   if (o.vest) { ctx.fillStyle = "#F4F7FA"; ctx.fillRect(a - bw, up(1.12), 2 * bw, .07 * s); }
+  if (o.bag) { ctx.fillStyle = "#7A3E12"; ctx.beginPath(); ctx.roundRect(a + bw * .7, up(.86), .27 * s, .27 * s, .05 * s); ctx.fill(); }
   const hy = up(1.6), r = .145 * s; ctx.fillStyle = SKIN[Math.floor(hash(i + 21) * 5)]; ctx.beginPath(); ctx.arc(a, hy, r, 0, 7); ctx.fill();
   const away = Math.sin(ang) < .2; ctx.fillStyle = HAIR[Math.floor(hash(i + 31) * 8)]; ctx.beginPath(); away ? ctx.arc(a, hy - .02 * s, r * 1.04, 0, 7) : ctx.arc(a, hy - .03 * s, r * 1.06, Math.PI * .97, Math.PI * 2.03); ctx.fill();
 }
@@ -74,7 +76,7 @@ function scene(r, ts, u) {
   const { Q, N } = r, f = Math.min(r.NF - 1, Math.max(0, Math.round(ts / r.rec))), o = f * N * 4, prev = Math.max(0, f - 1) * N * 4;
   const bg = ctx.createLinearGradient(0, 380, 0, 1920); bg.addColorStop(0, "#15273E"); bg.addColorStop(1, "#22395A"); ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1920);
   ctx.lineCap = "butt"; for (let i = -14; i <= 30; i += 2) line3([i, C.y - 14], [i, C.y + 13], "rgba(150,180,220,.09)", .04); for (let j = Math.floor(C.y / 2) * 2 - 14; j < C.y + 13; j += 2) line3([-14, j], [30, j], "rgba(150,180,220,.09)", .04);
-  for (const [a, b, c, d] of SC.floor) { poly([[a, b], [c, b], [c, d], [a, d]], "#EDF2F8"); ctx.lineCap = "butt"; for (let i = Math.ceil(a); i <= c; i++) line3([i, b], [i, d], "rgba(60,84,120,.13)", .025); for (let j = Math.ceil(b); j <= d; j++) line3([a, j], [c, j], "rgba(60,84,120,.13)", .025); }
+  for (const [a, b, c, d] of r.floor ?? SC.floor) { poly([[a, b], [c, b], [c, d], [a, d]], "#EDF2F8"); ctx.lineCap = "butt"; for (let i = Math.ceil(a); i <= c; i++) line3([i, b], [i, d], "rgba(60,84,120,.13)", .025); for (let j = Math.ceil(b); j <= d; j++) line3([a, j], [c, j], "rgba(60,84,120,.13)", .025); }
   for (const [x, y, w, n] of r.doors) { const [a, b, s] = P3(x, y + n * .4), R = w * 1.25 * s, g = ctx.createRadialGradient(a, b / sp, 0, a, b / sp, R); g.addColorStop(0, "rgba(30,205,110,.62)"); g.addColorStop(1, "rgba(30,205,110,0)"); ctx.save(); ctx.scale(1, sp); ctx.fillStyle = g; ctx.fillRect(a - R, b / sp - R, 2 * R, 2 * R); ctx.restore(); }
   for (const z of r.zones) { const k = .5 + .5 * Math.sin(NOW * 6); poly([[z.r[0], z.r[1]], [z.r[2], z.r[1]], [z.r[2], z.r[3]], [z.r[0], z.r[3]]], `rgba(${z.c},${.2 + .14 * k})`); }
   const items = [];
@@ -84,20 +86,22 @@ function scene(r, ts, u) {
   r.still.forEach(([x, y, kind], k) => items.push([y, () => person(x, y, rgb(kind === "vest" ? "#C9E300" : kind === "bar" ? "#5B6C8C" : "#A63FE0"), 900 + k, false, kind === "vest" || kind === "bar" ? 1.57 : hash(k) * 6, { vest: kind === "vest" })]));
   const dens = SC.tint === "wait" ? null : density(r, f);
   for (let i = 0; i < N; i++) { const x = Q[o + 4 * i], y = Q[o + 4 * i + 1]; if (x === -32768) continue; const px = Q[prev + 4 * i], mv = px !== -32768 && Math.hypot(x - px, y - Q[prev + 4 * i + 1]) > 5 * r.rec / .33;
-    const col = r.grp[i] ? rgb("#A63FE0") : dens ? heat((dens[i] - .6) / 2.3) : r.start[i] !== null && ts > r.start[i] ? [31, 178, 104] : heat((ts - r.inT[i]) / 300);
-    items.push([y / 100, () => person(x / 100, y / 100, col, i, mv, Q[o + 4 * i + 2] / 1000, {})]); }
+    const col = r.grp[i] ? rgb("#A63FE0") : dens ? heat((dens[i] - .6) / 2.3) : r.start[i] !== null && ts > r.start[i] ? [31, 178, 104] : heat((ts - r.inT[i]) / (SC.wait ?? 300));
+    items.push([y / 100, () => person(x / 100, y / 100, col, i, mv, Q[o + 4 * i + 2] / 1000, { bag: r.kind && r.kind[i] === SC.bag })]); }
   items.sort((a, b) => a[0] - b[0]).forEach((e) => e[1]());
   for (const [x, y, z, t] of r.signs) { const [a, b, s] = P3(x, y, z); if (b > 560) pill(t, a, b, clamp(s * .46, 20, 40), "#0E9F55", "#fff"); }
   for (const m of r.notes) if (ts >= m.t0 && ts < m.t1) { const [a, b] = P3(m.x, m.y, m.z ?? 2.6), k = 1 + .05 * Math.sin(NOW * 8); pill(m.text, clamp(a, 200, 880), b, 32 * k, m.bg ?? "#FFB020", m.fg ?? INK); }
 }
+const crowd = (r, ts) => { let n = 0, top = 0; for (const [, d] of r.inT.map((t) => [t, 1]).concat(r.outT.map((t) => [t, -1])).filter(([t]) => t <= ts).sort((a, b) => a[0] - b[0])) top = Math.max(top, n += d); return `${top}`; };
+const waited = (r, ts) => { const w = r.inT.map((a, i) => (a < ts ? Math.min(ts, r.start[i]) - a : -1)).filter((v) => v >= 0); return !w.length ? 0 : SC.live === "avg" ? w.reduce((a, b) => a + b) / w.length : Math.max(...w); };
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 function hud(k, ts, u, done) {
   const g = ctx.createLinearGradient(0, 0, 0, 606); g.addColorStop(0, "rgba(14,27,44,1)"); g.addColorStop(.93, "rgba(14,27,44,.96)"); g.addColorStop(1, "rgba(14,27,44,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 606);
   ctx.textAlign = "left"; SC.title.forEach((t, j) => { let z = SC.size; ctx.font = FONT(900, z); while (ctx.measureText(t).width > 940) ctx.font = FONT(900, --z); ctx.fillStyle = j ? "@ACC@" : "#fff"; ctx.fillText(t, 70, 292 + j * (SC.size * 1.08)); });
   const n = RUNS.length, w = (940 - 16 * (n - 1)) / n; RUNS.forEach((r, j) => { const x = 70 + j * (w + 16), on = j === k, past = j < k || (on && done); ctx.fillStyle = on ? "#fff" : "rgba(255,255,255,.1)"; ctx.beginPath(); ctx.roundRect(x, 436, w, 124, 18); ctx.fill();
-    ctx.fillStyle = on ? INK : past ? "#fff" : "#7F93AD"; let z = 27; ctx.font = FONT(700, z); while (ctx.measureText(r.name).width > w - 40) ctx.font = FONT(700, --z); ctx.fillText(r.name, x + 20, 474); ctx.font = FONT(900, 58); ctx.fillStyle = past ? (on ? r.dark : r.colour) : on ? INK : "#7F93AD"; ctx.fillText(past ? r.value : on ? clock(SC.tint === "wait" ? Math.max(0, ...r.inT.map((a, i) => (a < ts ? Math.min(ts, r.start[i]) - a : 0))) : ts) : "?", x + 20, 540); });
+    ctx.fillStyle = on ? INK : past ? "#fff" : "#7F93AD"; let z = 27; ctx.font = FONT(700, z); while (ctx.measureText(r.name).width > w - 40) ctx.font = FONT(700, --z); ctx.fillText(r.name, x + 20, 474); ctx.font = FONT(900, 58); ctx.fillStyle = past ? (on ? r.dark : r.colour) : on ? INK : "#7F93AD"; ctx.fillText(past ? r.value : on ? (SC.live === "count" ? crowd(r, ts) : clock(SC.tint === "wait" ? waited(r, ts) : ts)) : "?", x + 20, 540); });
   const cap = RUNS[k].caps.filter((c) => ts >= c[0]).at(-1)?.[1]; if (cap) { const L = cap.split("|"); L.forEach((t, j) => pill(t, 540, 1470 + j * 66 - (L.length - 1) * 33, 37, "rgba(14,27,44,.92)", "#fff")); }
-  ctx.font = FONT(700, 23); let x = 80; const lg = SC.tint === "wait" ? [["#2F86EB", "just arrived"], ["#E2331F", "5 min wait"], ["#1FB268", "being served"]] : [["#2F86EB", "room to move"], ["#F7B32B", "2 people per m²"], ["#E2331F", "3 or more"]]; const tw = lg.reduce((s, [, t]) => s + ctx.measureText(t).width + 62, 0); ctx.fillStyle = "rgba(14,27,44,.8)"; ctx.beginPath(); ctx.roundRect(540 - tw / 2 - 14, 1536, tw + 14, 44, 22); ctx.fill(); x = 540 - tw / 2 + 12;
+  ctx.font = FONT(700, 23); let x = 80; const lg = SC.tint === "wait" ? [["#2F86EB", "just arrived"], ["#E2331F", `${(SC.wait ?? 300) / 60} min wait`], ["#1FB268", SC.served ?? "being served"]] : [["#2F86EB", "room to move"], ["#F7B32B", "2 people per m²"], ["#E2331F", "3 or more"]]; const tw = lg.reduce((s, [, t]) => s + ctx.measureText(t).width + 62, 0); ctx.fillStyle = "rgba(14,27,44,.8)"; ctx.beginPath(); ctx.roundRect(540 - tw / 2 - 14, 1536, tw + 14, 44, 22); ctx.fill(); x = 540 - tw / 2 + 12;
   for (const [c, t] of lg) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 6, 1558, 9, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(t, x + 24, 1566); x += ctx.measureText(t).width + 62; }
 }
 function seek(t) {
@@ -119,13 +123,15 @@ def results(sc, tmp, record, seeds):
         k, seed = job
         r = sc["runs"][k]
         rec = r["speed"] / reel.FPS if record and seed == 7 else None
-        if "bar" in r:
-            m = queue_bar.simulate(r["bar"], seed, rec)
+        if "bar" in r or "lines" in r:
+            m = queue_bar.simulate(r["bar"], seed, rec) if "bar" in r else queue_lines.simulate(r["lines"], seed, rec)
             if rec:
                 (tmp / f"p{k}.bin").write_bytes(m["bin"])
-            m["total"] = max(m["start"])  # the last customer reaches the bar
+            m["total"] = max(m["start"])  # the last customer is served
             return m
         m = make2.run(r["cfg"], tmp, f"p{k}" if seed == 7 else f"p{k}s{seed}", seed=seed, rec=rec)
+        if r.get("all"):  # the groups only differ in where they start or go: count everyone, no purple
+            m["grp"] = [0] * len(m["grp"])
         main = sorted(t for t, g in zip(m["outT"], m["grp"]) if g == 0)  # people walking back in do not count
         m["total"] = main[int(len(main) * sc.get("share", 1)) - 1]
         return m
@@ -137,7 +143,7 @@ def results(sc, tmp, record, seeds):
 
 
 def make(name, check_only=False, still=None):
-    sc = scenes4.SCENES[name]()
+    sc = SCENES[name]()
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         res = results(sc, tmp, not check_only, [] if still else SEEDS)
@@ -156,15 +162,15 @@ def make(name, check_only=False, still=None):
             m, cfg = rr[0], r.get("cfg", {})
             colour, dark = {"bad": ("#FF6B5E", "#C9281A"), "mid": ("#FFC04D", "#A86400"), "good": ("#4BE08F", "#0E8A4B")}[r["tone"]]
             runs.append({"name": r["name"], "at": t, "t0": r["t0"], "speed": r["speed"], "rec": r["speed"] / reel.FPS, "total": m["total"], "value": fmt(v[0]), "stamp": r.get("stamp", "ALL OUT IN {}").format(fmt(v[0])),
-                         "colour": colour, "dark": dark, "caps": r["caps"], "grp": m["grp"], "start": m["start"], "inT": m["inT"], "walls": r.get("walls", cfg.get("walls", [])), "doors": r.get("doors", []),
-                         "zones": r.get("zones", []), "pillars": r.get("pillars", []), "boxes": r.get("boxes", []), "still": r.get("still", []), "signs": r.get("signs", []), "notes": r.get("notes", [])})
+                         "colour": colour, "dark": dark, "caps": r["caps"], "grp": m["grp"], "start": m["start"], "inT": m["inT"], "outT": m.get("outT"), "walls": r.get("walls", cfg.get("walls", [])), "doors": r.get("doors", []),
+                         "zones": r.get("zones", []), "pillars": r.get("pillars", []), "boxes": r.get("boxes", []), "still": r.get("still", []), "signs": r.get("signs", []), "notes": r.get("notes", []), "kind": m.get("kind"), "floor": r.get("floor")})
             t += (m["total"] - r["t0"]) / r["speed"] + HOLD
         out_at, total = t, t + END
         marks = [r["at"] + (r["total"] - r["t0"]) / r["speed"] for r in runs]
         print(name, f"video {total:.1f} s")
         big = max(v[0] for v in nums)
         rows = "".join(f'<div class="r"><div class="n"><span>{html.escape(r["name"])}</span><b style="color:{r["colour"]}">{r["value"]}</b></div><div class="b"><i data-w="{100 * v[0] / big:.1f}" style="background:{r["colour"]}"></i></div></div>' for r, v in zip(runs, nums))
-        scene = {"runs": runs, "title": sc["title"], "size": sc.get("size", 74), "floor": sc["floor"], "cam": sc["cam"], "tint": sc.get("tint", "density"), "out": out_at}
+        scene = {"runs": runs, "title": sc["title"], "size": sc.get("size", 74), "floor": sc["floor"], "cam": sc["cam"], "tint": sc.get("tint", "density"), "out": out_at, **{k: sc[k] for k in ("wait", "live", "bag", "served") if k in sc}}
         doc = PAGE
         for a, b in (("@BG@", B["background"]), ("@ACC@", B["accent"]), ("@MUT@", B["muted"]), ("@HANDLE@", B["handle"]), ("@ROWS@", rows), ("@LESSON@", sc["lesson"]), ("@ASK@", sc["ask"]), ("@SMALL@", sc["small"]), ("@SCENE@", json.dumps(scene))):
             doc = doc.replace(a, b)
@@ -180,7 +186,7 @@ def make(name, check_only=False, still=None):
             return print(out)
         (tmp / "sim.html").write_text(doc)
         subprocess.run(["node", str(HERE.parent / "capture.mjs"), str(tmp / "sim.html"), str(tmp / "frames"), str(reel.FPS), f"{total:.3f}"], check=True)
-        (tmp / "snd.json").write_text(json.dumps({"bed": "scene", "tune": sc["tune"], "total": total, "end": out_at, "out": out_at, "marks": marks, "fx": []}))
+        (tmp / "snd.json").write_text(json.dumps({"bed": sc.get("bed", "scene"), "tune": sc["tune"], "total": total, "end": out_at, "out": out_at, "marks": marks, "fx": []}))
         subprocess.run(["node", str(HERE.parent / "anim" / "sound.mjs"), str(tmp / "snd.json"), str(tmp / "audio.wav")], check=True)
         out = ROOT / name / "reel.mp4"
         out.parent.mkdir(exist_ok=True)
@@ -190,5 +196,5 @@ def make(name, check_only=False, still=None):
 if __name__ == "__main__":
     a = sys.argv[1:]
     still = a.pop(a.index("--still") + 1).split(",") if "--still" in a else None
-    for n in [x for x in a if not x.startswith("--")] or scenes4.SCENES:
+    for n in [x for x in a if not x.startswith("--")] or SCENES:
         make(n, "--check" in a, still)

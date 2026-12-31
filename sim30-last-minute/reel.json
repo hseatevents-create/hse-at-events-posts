@@ -1,0 +1,12 @@
+{
+  "title": "3D queue simulation: everyone arrives at once",
+  "pillar": "Crowd safety",
+  "caption": "Same people. Same five gates. Same speed. One queue is five times longer.\n\n120 people. Longest wait:\nAll arrive within 3 minutes: 4:19.\nSpread over 7 minutes: 0:52.\n\nSix random crowds gave 3:20 to 4:19 and 0:30 to 0:52.\n\nThe gates were busy the whole time in both runs, and the last person got in after 7:01 and 7:07. The rush did not make them faster. It only made a long queue.\n\nGive people a reason to come early: music, food, cheaper entry. HSE suggests the same.\n\nHow it works: our own simple queue model, people one after another at each service point. It is an illustration, not an assessment of a real venue. Each person takes 12 to 20 seconds at the gate.\n\nFollow @hse.at.events for more crowd simulations.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#simulation",
+    "#eventprofs"
+  ]
+}

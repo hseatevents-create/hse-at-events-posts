@@ -1,0 +1,12 @@
+{
+  "title": "3D queue simulation: why the women's toilet queue is longer",
+  "pillar": "Crowd safety",
+  "caption": "Six toilets for women, six for men. Fair? Look at the queues.\n\n110 people, half women and half men. Longest wait:\n6 and 6: 6:07.\n12 shared by everyone: 3:24.\n\nWomen waited 3:04 on average with separate toilets and 1:42 with shared ones. Men went from 0:27 to 1:44. So sharing is fair, but the men pay for it.\n\nThis was the busiest of our six random crowds. The others gave shorter waits, but separate toilets always had the longer one (2:18 to 6:07 against 0:44 to 3:24).\n\nStudies say women need about one and a half to two times as long, so equal numbers do not give equal queues. If toilets stay separate, women need more of them.\n\nHow it works: our own simple queue model, people one after another at each service point. It is an illustration, not an assessment of a real venue. Cabins only, no urinals.\n\nFollow @hse.at.events for more crowd simulations.",
+  "hashtags": [
+    "#crowdsafety",
+    "#eventsafety",
+    "#crowdmanagement",
+    "#simulation",
+    "#eventprofs"
+  ]
+}

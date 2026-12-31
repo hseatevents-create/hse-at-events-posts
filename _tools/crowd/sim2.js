@@ -30,7 +30,7 @@ export function simulate(o) {
     return { ...g, mx: (ax + bx) / 2, my: (ay + by) / 2, tx: (bx - ax) / L, ty: (by - ay) / L, half: L / 2, nx: g.n[0], ny: g.n[1] };
   });
   const x = new Float64Array(N), y = new Float64Array(N), vx = new Float64Array(N), vy = new Float64Array(N);
-  const r = new Float64Array(N), v0 = new Float64Array(N), start = new Float64Array(N), grp = new Int8Array(N), leg = new Int8Array(N);
+  const r = new Float64Array(N), v0 = new Float64Array(N), start = new Float64Array(N), grp = new Int16Array(N), leg = new Int8Array(N);
   const hx = new Float64Array(N), hy = new Float64Array(N), phase = new Float64Array(N), born = new Float64Array(N);
   const outT = new Float64Array(N).fill(-1), inT = new Float64Array(N).fill(-1), routeOf = new Array(N), active = new Uint8Array(N), gone = new Uint8Array(N);
   const free = (px, py, n, d) => { for (let j = 0; j < n; j++) if (active[j] && !gone[j] && (px - x[j]) ** 2 + (py - y[j]) ** 2 < d * d) return false; return true; };
