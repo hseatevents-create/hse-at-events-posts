@@ -121,7 +121,8 @@
     "date": "2026-12-31",
     "at": "14:00",
     "approved": true,
-    "published_id": null
+    "published_id": null,
+    "failed": "2026-12-31: Instagram API error on me/assigned_instagram_accounts: 400 {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"fbtrace_id\":\"A5OG-pQjU9wU1dlkeLTGxuU\"}}"
   },
   {
     "post": "a03-flash-to-bang",
