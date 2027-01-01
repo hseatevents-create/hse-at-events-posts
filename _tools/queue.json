@@ -235,7 +235,8 @@
     "date": "2027-01-01",
     "at": "12:20",
     "approved": true,
-    "published_id": null
+    "published_id": "18143859145647362",
+    "published_on": "2027-01-01"
   },
   {
     "post": "sim28-toilet-queue",
