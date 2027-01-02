@@ -262,7 +262,8 @@
     "date": "2027-01-02",
     "at": "12:20",
     "approved": true,
-    "published_id": null
+    "published_id": "18123730265013096",
+    "published_on": "2027-01-02"
   },
   {
     "post": "sim13-queue-barriers",
